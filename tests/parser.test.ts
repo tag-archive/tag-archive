@@ -90,7 +90,7 @@ test('Invalid input', () => {
 
 // 13. 横断検索リンク生成 v0.2.1（2026-12-15 実地検証反映・計6本）
 // メルカリは status 絞り込みがURLで効かないため1本化（statusなし）、
-// RAGTAGはキーワード検索が効かないため ?br=ブランド名 のブランド一覧、
+// RAGTAGはキーワード検索 ?fr=（2026-12-21実地検証。?br=は数値ID専用）、
 // Kindalは /search?q= 形式（旧 /products/list?name= は404）
 test('Search links generated (v0.2.1 verified forms)', () => {
   const r = P.analyze('cdg', 'DM-P062', 'AD2013');
@@ -102,8 +102,7 @@ test('Search links generated (v0.2.1 verified forms)', () => {
   assert.ok(r.links?.some(l => l.url.includes('auctions.yahoo.co.jp')));
   assert.ok(r.links?.some(l => l.url.includes('2ndstreet.jp')));
   const ragtag = r.links?.find(l => l.url.includes('ragtag.jp'));
-  assert.ok(ragtag?.url.includes('/search?br=' + encodeURIComponent('COMME des GARCONS')));
-  assert.ok(ragtag?.label.includes('ブランド一覧'));
+  assert.ok(ragtag?.url.includes('/search?fr='));
   const kindal = r.links?.find(l => l.url.includes('kind.co.jp'));
   assert.ok(kindal?.url.startsWith('https://shop.kind.co.jp/search?q='));
   assert.ok(!kindal?.url.includes('products/list'));
@@ -434,7 +433,7 @@ test('All 93 brands dispatch with 6 links', () => {
     assert.ok((r.searchKeyword?.length ?? 0) > samples[id].length, id + ' keyword has brand');
     assert.ok(!r.searchKeyword?.includes('2018AW'), id + ' keyword has no season');
     assert.ok(r.links?.every(l => l.url.startsWith('https://')), id + ' https links');
-    assert.ok(r.links?.some(l => l.url.includes('ragtag.jp/search?br=')), id + ' ragtag br');
+    assert.ok(r.links?.some(l => l.url.includes('ragtag.jp/search?fr=')), id + ' ragtag fr');
     assert.ok(r.priceRange && r.priceRange.min < r.priceRange.max, id + ' price range');
     assert.ok(r.checkpoints.length >= 2, id + ' checkpoints');
   });
@@ -703,7 +702,7 @@ test('New full brands', () => {
   assert.ok((P.analyze('patagonia', 'STY23056FA19').season || '').includes('2019AW'));
   assert.ok((P.analyze('patagonia', '23056F92').season || '').includes('1992AW'));
   assert.strictEqual(P.analyze('patagonia', '23056').season, null);
-  assert.ok(P.analyze('patagonia', '23056SP20').links[3].url.includes('br=10103'));
+  assert.ok(P.analyze('patagonia', '23056SP20').links[3].url.includes('fr='));
   assert.ok((P.analyze('snowpeak', 'JK-25AU001').season || '').includes('2025AW'));
   assert.ok((P.analyze('graphpaper', 'GM241-50030B').season || '').includes('2024SS'));
   assert.ok((P.analyze('hystericglamour', '01241QG019').season || '').includes('2024SS'));
