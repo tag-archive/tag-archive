@@ -378,8 +378,8 @@ test('Analyze dispatch for round-2 brands', () => {
   assert.strictEqual(w.supportLevel, 'full');
 });
 
-// 39. 全93ブランド: analyze経由でリンク6本・キーワード・対応レベルが揃う
-test('All 93 brands dispatch with 6 links', () => {
+// 39. 全101ブランド: analyze経由でリンク6本・キーワード・対応レベルが揃う
+test('All 101 brands dispatch with 6 links', () => {
   const samples: Record<string, string> = {
     cdg: 'PG-J001', margiela: '10 / 0052', yohji: 'HR-C80-002', undercover: 'UC2E4310',
     rick: 'RU02B2395-CF', issey: 'PP51JG584', dries: '252-010224-4020',
@@ -422,10 +422,13 @@ test('All 93 brands dispatch with 6 links', () => {
     marni: 'JUMU0189S1UTP771', msgm: '3541MDL08', dsquared2: 'S71LB1165',
     neilbarrett: 'PBJT692S', woolrich: 'CFWOOU0483MBUT0001', ciota: 'PTLM-30STB',
     henderscheme: 'mip-28', porter: '622-76963', diesel: 'A0359409C51',
-    limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019'
+    limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019',
+    wackomaria: '24FW-WMO-BL15', humanmade: 'HM30CS005', ladmusician: '2221-031',
+    thesoloist: 'sj.0013AW22', ambush: 'BMAB023S23JER001', miharayasuhiro: 'A13BL054',
+    y3: 'EH2272', carharttwip: 'I032939-24S-D602'
   };
   const ids = Object.keys(samples);
-  assert.strictEqual(ids.length, 93);
+  assert.strictEqual(ids.length, 101);
   ids.forEach(id => {
     const r = P.analyze(id as never, samples[id], '', 20000);
     assert.strictEqual(r.ok, true, id + ' should parse');
@@ -447,7 +450,7 @@ test('Empty and garbage input never throws', () => {
     'bottega','jilsander','apc','gaultier','westwood','chalayan',
     'louisvuitton','hermes','auralee','chanel','diorhomme','gucci','needles',
     'engineeredgarments','comoli','kapital','supreme','cpcompany','stussy',
-    'doublet','sophnet','whitemountaineering','moncler','burberry','loewe','givenchy','offwhite','nonnative','fearofgod','vetements','facetasm','fendi','valentino','thombrowne','hyke','isabelmarant','patagonia','snowpeak','graphpaper','hystericglamour','lemaire','kenzo','thenorthface','arcteryx','nanamica','canadagoose','goldwin','unused','mastermind','zucca','mercibeaucoup','tsumorichisato','levis','acnestudios','abathingape','maisonkitsune','amiparis','marni','msgm','dsquared2','neilbarrett','woolrich','ciota','henderscheme','porter','diesel','limifeu','syte','edwin','nudiejeans'];
+    'doublet','sophnet','whitemountaineering','moncler','burberry','loewe','givenchy','offwhite','nonnative','fearofgod','vetements','facetasm','fendi','valentino','thombrowne','hyke','isabelmarant','patagonia','snowpeak','graphpaper','hystericglamour','lemaire','kenzo','thenorthface','arcteryx','nanamica','canadagoose','goldwin','unused','mastermind','zucca','mercibeaucoup','tsumorichisato','levis','acnestudios','abathingape','maisonkitsune','amiparis','marni','msgm','dsquared2','neilbarrett','woolrich','ciota','henderscheme','porter','diesel','limifeu','syte','edwin','nudiejeans','wackomaria','humanmade','ladmusician','thesoloist','ambush','miharayasuhiro','y3','carharttwip'];
   ids.forEach(id => {
     const empty = P.analyze(id as never, '', '', null);
     assert.strictEqual(typeof empty.ok, 'boolean', id + ' empty');
@@ -740,7 +743,8 @@ test('New checkpoint brands do not assert year', () => {
     amiparis: 'UKC368.018', marni: 'JUMU0189S1UTP771', msgm: '3541MDL08',
     neilbarrett: 'PBJT692S', woolrich: 'CFWOOU0483MBUT0001', ciota: 'PTLM-30STB',
     henderscheme: 'mip-28', porter: '622-76963', diesel: 'A0359409C51',
-    limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019'
+    limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019',
+    y3: 'EH2272', carharttwip: 'I032939-24S-D602'
   };
   Object.keys(cases).forEach(id => {
     const r = P.analyze(id, cases[id]);
@@ -1193,3 +1197,33 @@ test('R4: listing-format acceptance and serial candidates', () => {
 });
 
 
+
+
+// 75. 2026-12-21 拡張8ブランド（93→101）
+test('Expansion 2026-12-21: 8 new brands', () => {
+  assert.ok((P.analyze('wackomaria', '24FW-WMO-BL15').season || '').includes('2024AW'));
+  assert.ok((P.analyze('wackomaria', '23SS-WMS-TE01').season || '').includes('2023SS'));
+  assert.strictEqual(P.analyze('wackomaria', 'WMGP-RG19').season, null);
+  assert.ok(P.analyze('humanmade', 'HM30CS005').seasonCandidates.includes('2025AW'));
+  assert.ok(P.analyze('humanmade', 'HM26TE005').seasonCandidates.includes('2023AW'));
+  assert.ok(P.analyze('humanmade', 'HM28JK043').seasonCandidates.includes('2024AW'));
+  assert.ok(P.analyze('ladmusician', '2221-031').seasonCandidates.includes('2021AW'));
+  assert.ok(P.analyze('ladmusician', '2123-552').seasonCandidates.includes('2023SS'));
+  assert.ok(P.analyze('ladmusician', '2219-305').seasonCandidates.includes('2019AW'));
+  assert.ok((P.analyze('thesoloist', 'sj.0013AW22').season || '').includes('2022AW'));
+  assert.ok((P.analyze('thesoloist', 'ss.0027AW25').season || '').includes('2025AW'));
+  assert.ok(P.analyze('ambush', 'BMAB023S23JER001').seasonCandidates.includes('2023SS'));
+  assert.ok(P.analyze('ambush', 'BMEN011F21FAB001').seasonCandidates.includes('2021AW'));
+  assert.ok(P.analyze('miharayasuhiro', 'A13BL054').seasonCandidates.includes('2024AW'));
+  assert.ok(P.analyze('miharayasuhiro', 'J15BL142').seasonCandidates.includes('2025AW'));
+  assert.strictEqual(P.analyze('miharayasuhiro', 'A01FW702').season, null);
+  const y3 = P.analyze('y3', 'EH2272');
+  assert.strictEqual(y3.ok, true); assert.strictEqual(y3.season, null);
+  assert.ok(y3.alerts.some(a => a.text.includes('シーズンは含まれていません')));
+  const cw = P.analyze('carharttwip', 'I032939-24S-D602');
+  assert.strictEqual(cw.ok, true); assert.strictEqual(cw.season, null);
+  assert.ok((P.analyze('carharttwip', 'J001').line || '').includes('米国'));
+  // 既存深掘り
+  assert.ok((P.analyze('thombrowne', 'MJC001A 00626 415').item || '').includes('ジャケット'));
+  assert.ok(P.analyze('hyke', '17461').checkpoints.some(c => c.includes('17461')));
+});

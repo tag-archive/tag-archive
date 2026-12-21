@@ -2710,7 +2710,7 @@ export function parseFendi(codeRaw: string, extraRaw?: string, currentPrice?: nu
   else if (/RFID|チップ/.test(input)) { r.season = '2010年頃以降（RFIDチップ入り布タグ）'; r.confidence = 'low'; }
   else if (/ホログラム/.test(input)) { r.season = '2003年末〜2010年代初頭（ホログラムステッカー）'; r.confidence = 'low'; }
   else r.alerts.push({ level: 'warn', text: 'タグ世代が読み取れませんでした。シリアルから年を読む説は実証が割れるため、年代判定には使っていません。' });
-  r.checkpoints = ['タグ世代とモデル発売年の整合（例: 1997年オリジナルBaguetteにRFIDは矛盾、2019年再販には付きます）', '移行期（2010〜2013/14年頃）はホログラムとRFIDが両方付く正規品もあります'];
+  r.checkpoints = ['タグ世代とモデル発売年の整合（例: 1997年オリジナルBaguetteにRFIDは矛盾、2019年再販には付きます）', '移行期（2010〜2013/14年頃）はホログラムとRFIDが両方付く正規品もあります', 'Peekaboo（2009年〜）・Baguette再販（2019年〜）等、モデル発売年が下限情報になります'];
   return finishPrice(r, currentPrice);
 }
 export function parseValentino(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
@@ -2731,7 +2731,11 @@ export function parseThomBrowne(codeRaw: string, extraRaw?: string, currentPrice
   if (!input) return emptyResult('thombrowne', '', '品番を入力してください（例: MJC001A 00626 415）');
   let r = baseResult('thombrowne', String(codeRaw || '').trim() || input, 'partial');
   r.line = 'THOM BROWNE';
-  r.alerts.push({ level: 'warn', text: '品番の公開解読表は見つからなかったため、年代・シーズンは判定しません。品番は同一品番の出品比較（横断検索）に使ってください。' });
+  const tbCat: Record<string, string> = { MJC: 'ジャケット／スポーツコート（推定）', FJC: 'ジャケット（推定）', MOC: 'コート（推定）', MSC: 'シャツ（推定）', MTT: 'Tシャツ（推定）', MKN: 'ニット（推定）', MTC: 'パンツ（推定）' };
+  const tbM = input.toUpperCase().replace(/\s+/g, '').match(/^([A-Z]{3})\d{3}[A-Z]?(\d{5})?(\d{3})?/);
+  if (tbM && tbCat[tbM[1]]) r.item = tbCat[tbM[1]];
+  if (tbM && tbM[2]) r.alerts.push({ level: 'info', text: '中間の数字列は素材コード、末尾3桁はカラーコードと推定されます（例: MJC001A 00626 415）。同一モデルでも素材・カラーで相場が分かれるため、品番全体で横断検索してください。' });
+  r.alerts.push({ level: 'warn', text: '品番の公開解読表は見つからなかったため、年代・シーズンは判定しません。定番モデル（MJC001A等）は同品番で複数年にわたり販売されます。品番は同一品番の出品比較（横断検索）に使ってください。' });
   r.checkpoints = ['ケアラベルの形式（多言語レイアウト＋見慣れない品番形式は不整合サインとされます）', 'ジップ前立て内側パッチ（THOM BROWNE / NEW YORK / サイズ）の有無', 'サイズ表記は独自スケール（0〜7等）で年代とは無関係です'];
   return finishPrice(r, currentPrice);
 }
@@ -2741,7 +2745,7 @@ export function parseHyke(codeRaw: string, extraRaw?: string, currentPrice?: num
   let r = baseResult('hyke', code, 'partial');
   r.line = 'HYKE';
   r.alerts.push({ level: 'warn', text: 'HYKEの品番（5桁数字）には年・シーズンを表す桁が見当たらず、年代は解読できません。「24AW」等は出品者・小売のシーズン表記で品番の一部ではありません。品番完全一致の横断検索とモデル名で判定してください。' });
-  r.checkpoints = ['別注品は小売側コード（UAの1555-599-xxxx等）が前面に出るためブランド品番と混同しないでください', '下げ札のシーズン印字有無は未確認です'];
+  r.checkpoints = ['同品番が複数シーズンで再販される実例があります（17461=N/C TYPE M-65 FIELD COATは2025SSと2026SSの両方で掲載）。出品者のシーズン表記は品番では裏付けできません', '別注品は小売側コード（UAの1555-599-xxxx等）が前面に出るためブランド品番と混同しないでください', '下げ札のシーズン印字有無は未確認です'];
   return finishPrice(r, currentPrice);
 }
 
@@ -3625,6 +3629,175 @@ type BrandParser = (
       ['セルビッジ／ドライ等の仕様は相場に影響しますが年代判定には使えません']);
   }
 
+  /* ============ 2026-12-21 ブランド拡張（93→101） ============
+   * 根拠: シーズン明記のある出品・小売掲載との照合（VALIDATION.md参照）。
+   * 公式デコード表は未公開。例外実例があるブランドは確度を下げて明記する。 */
+
+  /* WACKO MARIA: YY+SS/FW-WM?-XX## 形式でシーズン明示（実例多数）。
+   * WMGP等の小物・定番系はシーズンなし。 */
+  export function parseWackoMaria(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('wackomaria', code, '品番を入力してください（例: 24FW-WMO-BL15）');
+    let r = baseResult('wackomaria', code, 'full');
+    r.line = 'WACKO MARIA';
+    let m = code.match(/^(\d{2})(SS|FW|AW)-WM([A-Z])-([A-Z]{2})\d{2}/);
+    if (m) {
+      r.season = (2000 + parseInt(m[1], 10)) + (m[2] === 'SS' ? 'SS' : 'AW') + '（品番内シーズン明示）';
+      r.confidence = 'high';
+      if (['WG', 'LE'].includes(m[4])) r.alerts.push({ level: 'info', text: '末尾コードはコラボ相手（WG=Wrangler / LE=Lee等の実例）を示す場合があります。コラボ品は相場が別枠になります。' });
+      r.checkpoints = ['コラボ品（Wrangler / Lee / Dickies等）は相手側タグと合わせて確認してください', '定番再販品は同型でもシーズンが変わるため品番の年を優先してください'];
+      return finishPrice(r, currentPrice);
+    }
+    if (/^WM[A-Z]{2}-/.test(code)) {
+      return cpBrand('wackomaria', 'WACKO MARIA', code, extraRaw, currentPrice, '小物・定番系（推定）', null, 'low',
+        'この形式（WMGP-RG19等）の品番にシーズンは含まれていません。モデル名で横断検索してください。',
+        ['コラボ品は相手側タグと合わせて確認してください']);
+    }
+    return errBrand('wackomaria', code, '品番の形式が読み取れませんでした（例: 24FW-WMO-BL15 / 23SS-WMS-TE01）。');
+  }
+
+  /* HUMAN MADE: HM+シーズン番号（26=2023AW / 28=2024AW / 30=2025AW / 32=2026AW
+   * 実例照合。偶数=AW、奇数=SSと推定）。HM03等の例外実例あり確度medium。 */
+  const HUMANMADE_CATEGORIES: Record<string, string> = { TE: 'Tシャツ', JK: 'ジャケット', CS: 'スウェット／カットソー（推定）', PT: 'パンツ（推定）', KN: 'ニット（推定）', AC: 'アクセサリー（推定）' };
+  export function parseHumanMade(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('humanmade', code, '品番を入力してください（例: HM30CS005）');
+    let m = code.match(/^HM(\d{2})([A-Z]{2})\d{3}/);
+    if (!m) return errBrand('humanmade', code, '品番の形式が読み取れませんでした（例: HM30CS005 / HM28JK043）。');
+    let r = baseResult('humanmade', code, 'partial');
+    r.line = 'HUMAN MADE';
+    r.item = HUMANMADE_CATEGORIES[m[2]] ? HUMANMADE_CATEGORIES[m[2]] + '（推定）' : null;
+    let n = parseInt(m[1], 10);
+    if (n >= 10 && n <= 40) {
+      let year = 2010 + Math.ceil(n / 2);
+      r.season = year + (n % 2 === 0 ? 'AW' : 'SS') + '候補（シーズン番号' + n + 'からの推定）';
+      r.seasonCandidates = [year + (n % 2 === 0 ? 'AW' : 'SS')];
+      r.confidence = 'medium';
+      r.alerts.push({ level: 'warn', text: 'シーズン番号の対応（26=2023AW、28=2024AW、30=2025AW、32=2026AW）は出品実例の照合による推定です。HM03JK042が2025年発売とされる等の例外実例があるため、紙タグのシーズン表記があればそちらを優先してください。' });
+    } else {
+      r.alerts.push({ level: 'warn', text: 'シーズン番号「' + m[1] + '」は照合範囲外のため年代は判定しません。紙タグのシーズン表記を確認してください。' });
+    }
+    r.checkpoints = ['コラボ品（adidas / KAWS等）は相場が別枠になります', 'ハートロゴの刺繍・プリント位置はモデルごとに異なるため単独では判定に使えません'];
+    return finishPrice(r, currentPrice);
+  }
+
+  /* LAD MUSICIAN: 21YY=SS / 22YY=AW（2121=21SS、2221=21AW、2123=23SS、
+   * 2219=19AW等の実例照合）。2323-103（23SS復刻）等の例外あり。 */
+  const LAD_CATEGORIES: Record<string, string> = { '0': 'ニット（推定）', '1': 'シャツ（推定）', '3': 'ジャケット／コート（推定）', '5': 'パンツ（推定）', '6': 'パーカー／トラックジャケット（推定）', '7': 'Tシャツ（推定）', '9': 'バッグ・小物（推定）' };
+  export function parseLadMusician(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('ladmusician', code, '品番を入力してください（例: 2221-031 / 2123-552）');
+    let m = code.match(/^(21|22)(\d{2})-?(\d)(\d{2})$/);
+    if (!m) return errBrand('ladmusician', code, '品番の形式が読み取れませんでした（例: 2221-031 / 2123-552）。旧形式の品番は未調査です。');
+    let r = baseResult('ladmusician', code, 'full');
+    r.line = 'LAD MUSICIAN';
+    r.item = LAD_CATEGORIES[m[3]] || null;
+    r.season = (2000 + parseInt(m[2], 10)) + (m[1] === '21' ? 'SS' : 'AW') + '候補（品番形式からの推定）';
+    r.seasonCandidates = [(2000 + parseInt(m[2], 10)) + (m[1] === '21' ? 'SS' : 'AW')];
+    r.confidence = 'medium';
+    r.alerts.push({ level: 'warn', text: '21YY=SS / 22YY=AWは出品実例の照合による推定です。2323-103（23SS復刻シャツ）のような例外実例があるため、復刻・別注品は紙タグのシーズン表記を優先してください。' });
+    r.checkpoints = ['花柄プリント等の人気柄は復刻されることがあり、シーズンで相場が分かれます', 'サイズ表記は42/44/46等の独自スケールです'];
+    return finishPrice(r, currentPrice);
+  }
+
+  /* TheSoloist.: 接頭英字.連番+SS/AW+YY でシーズン明示（sj.0013AW22等）。
+   * 接頭辞のカテゴリ対応は sj=ジャケット等の実例範囲のみ。 */
+  const SOLOIST_CATEGORIES: Record<string, string> = { SJ: 'ジャケット（推定）', SS: 'シャツ（推定）', SK: 'ニット（推定）', SBC: 'カットソー／パーカー（推定）' };
+  export function parseTheSoloist(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('thesoloist', code, '品番を入力してください（例: sj.0013AW22）');
+    let m = code.match(/^([A-Z]{2,3})\.?(\d{4})[A-Z]?(SS|AW)(\d{2})$/);
+    if (!m) return errBrand('thesoloist', code, '品番の形式が読み取れませんでした（例: sj.0013AW22 / ss.0027AW25）。');
+    let r = baseResult('thesoloist', code, 'full');
+    r.line = 'TAKAHIROMIYASHITA TheSoloist.';
+    r.item = SOLOIST_CATEGORIES[m[1]] || null;
+    r.season = (2000 + parseInt(m[4], 10)) + m[3] + '（品番内シーズン明示）';
+    r.confidence = 'high';
+    r.checkpoints = ['NUMBER (N)INE期（〜2009年）の品番体系とは別物です。混同しないでください', 'コラボ品（Converse / New Era等）は相場が別枠になります'];
+    return finishPrice(r, currentPrice);
+  }
+
+  /* AMBUSH: BMxx###[S/F]YY…（S23=2023SS、F21/F23=AWの実例照合）。
+   * ジュエリー系は別体系のためcheckpoint扱い。 */
+  export function parseAmbush(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('ambush', code, '品番を入力してください（例: BMAB023S23JER001）');
+    let m = code.match(/^BM[A-Z]{2}\d{3}([SF])(\d{2})/);
+    if (m) {
+      let r = baseResult('ambush', code, 'partial');
+      r.line = 'AMBUSH';
+      r.season = (2000 + parseInt(m[2], 10)) + (m[1] === 'S' ? 'SS' : 'AW') + '候補（品番形式からの推定）';
+      r.seasonCandidates = [(2000 + parseInt(m[2], 10)) + (m[1] === 'S' ? 'SS' : 'AW')];
+      r.confidence = 'medium';
+      r.alerts.push({ level: 'warn', text: 'S=SS / F=AW（Fall）は出品実例（BMAB023S23=2023SS、BMEH010F23等）の照合による推定です。Certilogoタグの照合結果があればそちらを優先してください。' });
+      r.checkpoints = ['Certilogoタグの有無と公式照合結果', 'Nikeコラボ品は相手側品番でも検索してください'];
+      return finishPrice(r, currentPrice);
+    }
+    if (/^\d{8}/.test(code) || /POW|TEDDY/.test(String(extraRaw || '').toUpperCase())) {
+      return cpBrand('ambush', 'AMBUSH（ジュエリー）', code, extraRaw, currentPrice, 'ジュエリー（推定）', null, 'low',
+        'ジュエリー系の品番にシーズンは含まれていません。モデル名（POW! / TEDDY BEAR等）で横断検索してください。',
+        ['シルバー925刻印・ロゴ刻印の位置はモデルごとに異なります']);
+    }
+    return errBrand('ambush', code, '品番の形式が読み取れませんでした（例: BMAB023S23JER001 / BMEN011F21FAB001）。');
+  }
+
+  /* Maison MIHARA YASUHIRO: 英字+シーズン番号+カテゴリ（11=2023AW、13=2024AW、
+   * 15=2025AW、17=2026AW実例。偶数=SS推定）。FW系シューズは定番再販で年なし。 */
+  const MIHARA_CATEGORIES: Record<string, string> = { BL: 'ブルゾン／ジャケット（推定）', JK: 'ジャケット（推定）', FW: 'シューズ', PT: 'パンツ（推定）', KN: 'ニット（推定）', TS: 'Tシャツ（推定）' };
+  export function parseMiharaYasuhiro(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('miharayasuhiro', code, '品番を入力してください（例: A13BL054 / A01FW702）');
+    let m = code.match(/^([A-Z])(\d{2})([A-Z]{2})\d{3}/);
+    if (!m) return errBrand('miharayasuhiro', code, '品番の形式が読み取れませんでした（例: A13BL054 / J15BL142 / A01FW702）。');
+    let r = baseResult('miharayasuhiro', code, 'partial');
+    r.line = 'Maison MIHARA YASUHIRO';
+    r.item = MIHARA_CATEGORIES[m[3]] || null;
+    let n = parseInt(m[2], 10);
+    if (m[3] === 'FW' || n <= 2) {
+      r.alerts.push({ level: 'warn', text: 'シューズ系（A01FW702=PETERSON等）は定番として複数年にわたり再販されるため、品番から年代は判定しません。モデル名とカラーで横断検索してください。' });
+      r.confidence = 'low';
+    } else if (n >= 3 && n <= 25) {
+      let year = 2017 + Math.ceil(n / 2);
+      r.season = year + (n % 2 === 1 ? 'AW' : 'SS') + '候補（シーズン番号' + n + 'からの推定）';
+      r.seasonCandidates = [year + (n % 2 === 1 ? 'AW' : 'SS')];
+      r.confidence = 'medium';
+      r.alerts.push({ level: 'warn', text: 'シーズン番号の対応（11=2023AW、13=2024AW、15=2025AW、17=2026AW）は出品実例の照合による推定です。偶数=SSは未照合のため候補として扱ってください。先頭英字（A/B/J等）のライン対応は未特定です。' });
+    }
+    r.checkpoints = ['2016年にMIHARA YASUHIROからMaison MIHARA YASUHIROへ改名。旧名義品は年代の目安になります', 'オリジナルソール系シューズはモデル名（PETERSON / BLAKEY等）で相場が分かれます'];
+    return finishPrice(r, currentPrice);
+  }
+
+  /* Y-3: adidasスタイルコード（英字2+数字4）。シーズンは含まれない。
+   * モデル名での横断検索が前提のcheckpoint型。 */
+  export function parseY3(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('y3', code, 'スタイルコードを入力してください（例: EH2272 / JM7847）');
+    if (!/^[A-Z]{2}\d{4}$/.test(code) && !/^[A-Z]{2}\d{4}[-/]/.test(code)) {
+      return errBrand('y3', code, 'スタイルコードの形式が読み取れませんでした（例: EH2272 / JM7847）。旧形式（数字のみ等）は未調査です。');
+    }
+    return cpBrand('y3', 'Y-3（adidas × Yohji Yamamoto）', code, extraRaw, currentPrice, 'スタイルコード（検索キー）', null, 'low',
+      'Y-3のスタイルコードにシーズンは含まれていません。同じモデルが複数年にわたり再販される場合があります。モデル名（YOHJI PRO / QASA等）と合わせて横断検索してください。',
+      ['Yohji Yamamoto本体の型番体系（HR-C80-002等）とは別物です。混同しないでください', 'ケアタグの製造年月表記があれば年代の目安になります']);
+  }
+
+  /* Carhartt WIP: I+数字6桁（+カラーサフィックス）。シーズンは含まれない。
+   * 米国Carhartt（数字6桁・J001等）との混同注意のcheckpoint型。 */
+  export function parseCarharttWip(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+    let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return errBrand('carharttwip', code, '品番を入力してください（例: I032939-24S-D602）');
+    if (/^I\d{6}/.test(code)) {
+      return cpBrand('carharttwip', 'Carhartt WIP', code, extraRaw, currentPrice, 'スタイルコード（検索キー）', null, 'low',
+        'Carhartt WIPの品番にシーズンは含まれていません。定番モデル（DETROIT JACKET等）は同品番で複数年にわたり販売されます。モデル名とカラーで横断検索してください。',
+        ['米国Carhartt（数字6桁品番・J001等の旧形式）とは別ラインです。ラベルと品番形式の組み合わせが一致するか確認してください', 'スクエアラベルの色・形状は年代判定の単独根拠にはなりません']);
+    }
+    if (/^\d{6}/.test(code) || /^J\d{3}/.test(code)) {
+      return cpBrand('carharttwip', 'Carhartt（米国ラインの可能性）', code, extraRaw, currentPrice, '米国ライン品番形式（推定）', null, 'low',
+        '数字6桁・J始まりは米国Carharttの品番形式とされます。Carhartt WIPとして出品されていないか確認してください。この品番にシーズンは含まれていません。',
+        ['WIPと米国ラインでラベル・生地（Dearborn Canvas等）が異なります']);
+    }
+    return errBrand('carharttwip', code, '品番の形式が読み取れませんでした（例: I032939-24S-D602）。');
+  }
+
 export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
   yohji: parseYohji,
   undercover: parseUndercover,
@@ -3717,6 +3890,14 @@ export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
   syte: parseSyte,
   edwin: parseEdwin,
   nudiejeans: parseNudieJeans,
+  wackomaria: parseWackoMaria,
+  humanmade: parseHumanMade,
+  ladmusician: parseLadMusician,
+  thesoloist: parseTheSoloist,
+  ambush: parseAmbush,
+  miharayasuhiro: parseMiharaYasuhiro,
+  y3: parseY3,
+  carharttwip: parseCarharttWip,
 };
 
 /* ---------------- 横断検索リンク ----------------
@@ -3825,6 +4006,14 @@ export const BRAND_NAMES: Record<BrandId, string> = {
   syte: "S'YTE",
   edwin: "EDWIN",
   nudiejeans: "Nudie Jeans",
+  wackomaria: "WACKO MARIA",
+  humanmade: "HUMAN MADE",
+  ladmusician: "LAD MUSICIAN",
+  thesoloist: "TAKAHIROMIYASHITA TheSoloist",
+  ambush: "AMBUSH",
+  miharayasuhiro: "Maison MIHARA YASUHIRO",
+  y3: "Y-3",
+  carharttwip: "Carhartt WIP",
 };
 
 export function buildSearchLinks(keyword: string, brandName: string): SearchLink[] {
