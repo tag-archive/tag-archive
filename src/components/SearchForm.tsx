@@ -88,7 +88,7 @@ export default function SearchForm({
 
       <div className="mt-4">
         <p className="m-0 text-[13px] font-bold">
-          品番・AD表記から検索（爆速・ルールベース）
+          品番・AD表記から検索
         </p>
         <label htmlFor="code" className={labelClass}>
           品番 / タグの数字

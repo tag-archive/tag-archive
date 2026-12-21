@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
     return errorResponse(
       503,
       "IMAGE_ANALYSIS_NOT_CONFIGURED",
-      "画像解析は未接続です（GEMINI_API_KEY 未設定）。解析結果の捏造表示はしません。下の「品番で調べる」から品番入力で照会できます。",
+      "画像解析は未接続です（GEMINI_API_KEY 未設定）。下の「品番で調べる」から品番入力で照会できます。",
     );
   }
 
