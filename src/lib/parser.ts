@@ -3836,7 +3836,7 @@ export function buildSearchLinks(keyword: string, brandName: string): SearchLink
     { label: "セカンドストリート オンライン", url: `https://www.2ndstreet.jp/search?keyword=${q}` },
     { label: "RAGTAG オンライン", url: `https://www.ragtag.jp/search?fr=${q}` },
     { label: "Kindal（カインドオル）オンライン", url: `https://shop.kind.co.jp/search?q=${q}` },
-    { label: "楽天市場", url: `https://search.rakuten.co.jp/search/mall/${q}/` },
+    { label: "楽天市場", url: `https://hb.afl.rakuten.co.jp/hgc/5b44be6f.68a3cb41.5b44be70.f4e016ac/?pc=${encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${q}/`)}&m=${encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${q}/`)}` },
   ];
 }
 

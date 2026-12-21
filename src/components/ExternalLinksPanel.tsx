@@ -15,7 +15,7 @@ export default function ExternalLinksPanel({ links }: { links: SearchLink[] }) {
         </a>
       ))}
       <p className="mt-2 text-xs text-sub">
-        ※ スクレイピングはせず、各サイトの検索結果へ遷移します。メルカリは販売状態で絞り込めないため売り切れ・販売中が混在します。
+        ※ スクレイピングはせず、各サイトの検索結果へ遷移します。メルカリは販売状態で絞り込めないため売り切れ・販売中が混在します。楽天市場へのリンクはアフィリエイトリンク（PR）です。
       </p>
     </div>
   );
