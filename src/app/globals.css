@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * TAG ARCHIVE デザイン方針:
+ * ファッション誌 / 展覧会カタログ / アーカイブ資料の佇まい。
+ * モノクロ基調、サンセリフ統一、ヘアライン罫、大きな余白、資料的キャプション。
+ * 格は字間・ウェイト・サイズの階層で出す。
+ * グラデーション・丸角カード・影・絵文字アイコン・汎用カラーは使わない。
+ */
+body {
+  background: #fcfcfa;
+  color: #111110;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", -apple-system, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-weight: 300;
+}
+
+.font-mono-num {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a877f;
+}
+
+.hairline {
+  border-color: #d9d6ce;
+}
+
+::selection {
+  background: #111110;
+  color: #fcfcfa;
+}
