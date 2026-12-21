@@ -138,8 +138,17 @@ export default function ImageResultCard({
         {CONF_LABEL[e.confidence]}
       </span>
       <p className="mt-2 text-[13px] text-sub">
-        ※ ブランド・年代は写真からの推定です。真贋の断定・保証ではありません。タグ写真を上げると品番からシーズンまで特定できます。
+        ※ ブランド・年代は写真からの推定です。真贋の断定・保証ではありません。
       </p>
+
+      <div className="mt-6 border border-ink px-4 py-4">
+        <p className="m-0 text-[20px] font-bold leading-snug">
+          タグ写真があれば、もっと正確に年代・シーズンが分かります。
+        </p>
+        <p className="mb-0 mt-2 text-sm leading-relaxed text-sub">
+          商品写真だけでは推定どまりですが、タグの品番・AD表記が読めるとシーズンまで特定できます。タグのアップ写真でもう一度照会してみてください。
+        </p>
+      </div>
 
       <dl className="m-0 mt-2">
         {e.color && <Row label="色">{e.color}</Row>}

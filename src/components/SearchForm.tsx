@@ -17,6 +17,18 @@ const SAMPLES: { label: string; brand: BrandId; code: string; extra: string; pri
   { label: "ナンバーナイン例", brand: "numbernine", code: "F04-NJ003", extra: "", price: "60000" },
 ];
 
+/** ブランド選択は表示ラベルのアルファベット順（記号・アクセントは無視） */
+function brandSortKey(label: string): string {
+  return label
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^A-Za-z0-9]/g, "")
+    .toUpperCase();
+}
+const BRANDS_ALPHA = [...BRANDS].sort((a, b) =>
+  brandSortKey(a.label).localeCompare(brandSortKey(b.label), "en"),
+);
+
 const inputClass =
   "w-full rounded-none border border-line bg-white p-3 text-base text-ink";
 const labelClass = "mb-1.5 mt-3.5 block text-[13px] font-semibold first:mt-0";
@@ -79,7 +91,7 @@ export default function SearchForm({
         value={brand}
         onChange={(e) => setBrand(e.target.value as BrandId)}
       >
-        {BRANDS.map((b) => (
+        {BRANDS_ALPHA.map((b) => (
           <option key={b.id} value={b.id}>
             {b.label}
           </option>
