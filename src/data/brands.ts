@@ -1029,6 +1029,16 @@ export const BRANDS: BrandMeta[] = [
     extraHint: "モデル名（DETROIT JACKET等）",
     extraPlaceholder: "",
   },
+  {
+    id: "nike",
+    label: "NIKE",
+    keyword: "NIKE ナイキ",
+    codeHint: "スタイルコードを入力（例: DD1391-100 / CW2288-111）",
+    codePlaceholder: "例: DD1391-100",
+    extraLabel: "製造年月・シーズン表記（任意）",
+    extraHint: "例: 05/12/21-07/08/21（シューズ）/ SP20（アパレル）",
+    extraPlaceholder: "",
+  },
 ];
 
 export const BRAND_KEYWORDS: Record<BrandId, string> = Object.fromEntries(
@@ -1249,6 +1259,7 @@ export const BRAND_PRICE_DEFAULTS: Partial<Record<BrandId, PriceRange>> = {
   miharayasuhiro: { min: 10000, max: 60000 },
   y3: { min: 8000, max: 45000 },
   carharttwip: { min: 5000, max: 30000 },
+  nike: { min: 5000, max: 30000 },
 };
 
 export const YOHJI_LINES: Record<string, string> = {

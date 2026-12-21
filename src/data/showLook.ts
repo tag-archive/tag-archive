@@ -1207,6 +1207,966 @@ export const SHOW_LOOK_ENTRIES: ShowLookEntry[] = [
         "verifyNote": "researchcatalogue.net引用にslideshow/details形式で実URL"
       }
     ]
+  },
+  {
+    "brandId": "wackomaria",
+    "season": "2024AW",
+    "category": "menswear",
+    "lineLabel": "WACKO MARIA",
+    "description": "リンク先記事では、2024秋冬コレクションのルックブック。",
+    "links": [
+      {
+        "label": "Hypebeast",
+        "url": "https://hypebeast.com/jp/2024/9/wacko-maria-2024-fall-winter-collection-lookbooks",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認。ページ下部メタデータのシーズン表記は本文と矛盾する可能性あり"
+      }
+    ]
+  },
+  {
+    "brandId": "ladmusician",
+    "season": "2025SS",
+    "category": "menswear",
+    "lineLabel": "LAD MUSICIAN",
+    "description": "リンク先記事では、10年ぶりのショー開催（2024-09-11、恵比寿ザ・ガーデンホール、syrup16g生演奏）。",
+    "links": [
+      {
+        "label": "FASHION PRESS",
+        "url": "https://www.fashion-press.net/collections/20860/",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "ladmusician",
+    "season": "2025AW",
+    "category": "menswear",
+    "lineLabel": "LAD MUSICIAN",
+    "description": "リンク先記事では、マーラー「亡き子をしのぶ歌」からインスピレーション。",
+    "links": [
+      {
+        "label": "FASHION PRESS",
+        "url": "https://www.fashion-press.net/collections/22331/",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "thesoloist",
+    "season": "2020AW",
+    "category": "menswear",
+    "lineLabel": "TAKAHIROMIYASHITATheSoloist.",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/takahiromiyashita-thesoloist-menswear-fall-winter-2020-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "thesoloist",
+    "season": "2022AW",
+    "category": "ready-to-wear",
+    "lineLabel": "TAKAHIROMIYASHITATheSoloist.",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/takahiromiyashita-thesoloist-ready-to-wear-fall-winter-2022-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "thesoloist",
+    "season": "2023SS",
+    "category": "menswear",
+    "lineLabel": "TAKAHIROMIYASHITATheSoloist.",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/takahiromiyashitathesoloist-menswear-spring-summer-2023-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "ambush",
+    "season": "2023SS",
+    "category": "ready-to-wear",
+    "lineLabel": "AMBUSH",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/ambush-ready-to-wear-spring-summer-2023-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "ambush",
+    "season": "2025SS",
+    "category": "menswear",
+    "lineLabel": "AMBUSH",
+    "description": "リンク先記事では、美大生／“misfits”からのインスピレーション。",
+    "links": [
+      {
+        "label": "NSS Magazine",
+        "url": "https://www.nssmag.com/en/fashion/37221/ambush-ss25-collection",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "ambush",
+    "season": "2025AW",
+    "category": "menswear",
+    "lineLabel": "AMBUSH",
+    "description": "リンク先記事では、タイトル「Homecoming」、渋谷サブカルチャーがモチーフ。",
+    "links": [
+      {
+        "label": "Male Model Scene",
+        "url": "https://www.malemodelscene.net/menswear/ambush-fw25/",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2016AW",
+    "category": "menswear",
+    "lineLabel": "MIHARA YASUHIRO",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/miharayasuhiro-menswear-fall-winter-2016-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2023SS",
+    "category": "menswear",
+    "lineLabel": "Maison MIHARA YASUHIRO",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/maison-mihara-yasuhiro-menswear-spring-summer-2023-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2024SS",
+    "category": "menswear",
+    "lineLabel": "Maison MIHARA YASUHIRO",
+    "description": "リンク先ページの解説では、アシッドウォッシュデニムとドロップショルダーのテーラリング。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/maison-mihara-yasuhiro-menswear-spring-summer-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2025AW",
+    "category": "menswear",
+    "lineLabel": "Maison MIHARA YASUHIRO",
+    "description": "リンク先ページの解説では、1990年代アンチファッション／グランジ的レイヤリング。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/maison-mihara-yasuhiro-menswear-fall-winter-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2026SS",
+    "category": "menswear",
+    "lineLabel": "Maison MIHARA YASUHIRO",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/maison-mihara-yasuhiro-menswear-spring-summer-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "miharayasuhiro",
+    "season": "2026AW",
+    "category": "menswear",
+    "lineLabel": "Maison MIHARA YASUHIRO",
+    "description": "リンク先ページの解説では、コーデュロイ、歪めたスーツ、シアリング使いアウター。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/maison-mihara-yasuhiro-menswear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "y3",
+    "season": "2014AW",
+    "category": "menswear",
+    "lineLabel": "Y-3",
+    "description": "リンク先ページの解説では、Y-3のパリデビュー、コミック的ダイナミズム。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/y-3-menswear-fall-winter-2014-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "y3",
+    "season": "2016AW",
+    "category": "menswear",
+    "lineLabel": "Y-3",
+    "description": "リンク先ページの解説では、工業的プロテクションとテクニカルユニフォーム。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/y-3-menswear-fall-winter-2016-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "y3",
+    "season": "2017AW",
+    "category": "menswear",
+    "lineLabel": "Y-3",
+    "description": "リンク先ページの解説では、メンズ／ウィメンズを統合したコレクション。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/y-3-menswear-fall-winter-2017-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "y3",
+    "season": "2018AW",
+    "category": "menswear",
+    "lineLabel": "Y-3",
+    "description": "リンク先ページの解説では、タイトル「Nice to Meet You」。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/y-3-menswear-fall-winter-2018-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "y3",
+    "season": "2025AW",
+    "category": "menswear",
+    "lineLabel": "Y-3",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/y-3-menswear-fall-winter-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "sacai",
+    "season": "2025SS",
+    "category": "ready-to-wear",
+    "lineLabel": "sacai",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/sacai-ready-to-wear-spring-summer-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "sacai",
+    "season": "2026AW",
+    "category": "ready-to-wear",
+    "lineLabel": "sacai",
+    "description": "リンク先ページの解説では、ハイブリッドアウター、ヘビーウールとレザー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/sacai-ready-to-wear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "sacai",
+    "season": "2026AW",
+    "category": "menswear",
+    "lineLabel": "sacai",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/sacai-menswear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2017SS",
+    "category": "menswear",
+    "lineLabel": "ISSEY MIYAKE MEN",
+    "description": "リンク先ページの解説では、ISSEY MIYAKE MEN、高橋悠介期。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-men-menswear-spring-summer-2017-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2017AW",
+    "category": "ready-to-wear",
+    "lineLabel": "ISSEY MIYAKE",
+    "description": "リンク先ページの解説では、ヒートセットプリーツとキネティックな幾何学。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-ready-to-wear-fall-winter-2017-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2023AW",
+    "category": "menswear",
+    "lineLabel": "ISSEY MIYAKE MEN",
+    "description": "リンク先ページの解説では、プリーツを立体的な面として扱う。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-menswear-fall-winter-2023-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2024AW",
+    "category": "ready-to-wear",
+    "lineLabel": "ISSEY MIYAKE",
+    "description": "リンク先ページの解説では、シームレスニットとヒートセットプリーツ。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-ready-to-wear-fall-winter-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2024AW",
+    "category": "menswear",
+    "lineLabel": "ISSEY MIYAKE MEN",
+    "description": "リンク先ページの解説では、彫刻的なフード付きラップコートとプリーツ。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-menswear-fall-winter-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "issey",
+    "season": "2026AW",
+    "category": "menswear",
+    "lineLabel": "ISSEY MIYAKE MEN",
+    "description": "リンク先ページの解説では、飽和したオンブレウールとコクーンパファー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/issey-miyake-menswear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "dries",
+    "season": "2024SS",
+    "category": "ready-to-wear",
+    "lineLabel": "Dries Van Noten",
+    "description": "リンク先ページの解説では、カレッジスポーツとユーティリティギャバジン。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/dries-van-noten-ready-to-wear-spring-summer-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "dries",
+    "season": "2024AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Dries Van Noten",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/dries-van-noten-ready-to-wear-fall-winter-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "dries",
+    "season": "2025AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Dries Van Noten",
+    "description": "リンク先ページの解説では、修道院的なウールテーラリングとタッセル／ドット。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/dries-van-noten-ready-to-wear-fall-winter-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "dries",
+    "season": "2026AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Dries Van Noten",
+    "description": "リンク先ページの解説では、ブロケードとワークウェア、ピクセル植物プリント。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/dries-van-noten-ready-to-wear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "numbernine",
+    "season": "2009AW",
+    "category": "menswear",
+    "lineLabel": "NUMBER NINE",
+    "description": "リンク先ページの解説では、宮下貴裕期、ヘビーツイードと顔を覆うヴェール。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/number-nine-menswear-fall-winter-2009-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "helmut",
+    "season": "2012AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Helmut Lang",
+    "description": "リンク先ページの解説では、レザーアウターとモノクロームテーラリング。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/helmut-lang-ready-to-wear-fall-winter-2012-new-york",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "helmut",
+    "season": "2013AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Helmut Lang",
+    "description": "リンク先ページの解説では、キュビズム的グラフィックパネル。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/helmut-lang-ready-to-wear-fall-winter-2013-new-york",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "helmut",
+    "season": "2019AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Helmut Lang",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/helmut-lang-ready-to-wear-fall-winter-2019-new-york",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "helmut",
+    "season": "2024SS",
+    "category": "ready-to-wear",
+    "lineLabel": "Helmut Lang",
+    "description": "リンク先ページの解説では、インダストリアルなリギング／ハーネス的要素とグラフィックテキスト。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/helmut-lang-ready-to-wear-spring-summer-2024-new-york",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "helmut",
+    "season": "2024AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Helmut Lang",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/helmut-lang-ready-to-wear-fall-winter-2024-new-york",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "rafsimons",
+    "season": "2019SS",
+    "category": "menswear",
+    "lineLabel": "Raf Simons",
+    "description": "リンク先ページの解説では、サテンのテーラードアウターとグラフィックニット。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/raf-simons-menswear-spring-summer-2019-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "rafsimons",
+    "season": "2021AW",
+    "category": "menswear",
+    "lineLabel": "Raf Simons",
+    "description": "リンク先記事では、タイトル「Ataraxia」、男女共用（co-ed）フィルムショー。",
+    "links": [
+      {
+        "label": "The Impression",
+        "url": "https://theimpression.com/raf-simons-fall-2021-fashion-show-review/",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2011AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": "リンク先ページの解説では、Hôtel de Crillon開催。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2011-paris-2",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2016AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": "リンク先ページの解説では、Demna GvasaliaのBalenciagaデビュー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2016-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2020AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": "リンク先ページの解説では、宗教的なボリュームとラテックス。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2020-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2022AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": "リンク先ページの解説では、吹雪を再現したセットのショー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2022-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2024AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "balenciaga",
+    "season": "2025AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Balenciaga",
+    "description": "リンク先ページの解説では、スーツブラックとプーリングデニム。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/balenciaga-ready-to-wear-fall-winter-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "celine",
+    "season": "2016SS",
+    "category": "ready-to-wear",
+    "lineLabel": "Celine",
+    "description": "リンク先ページの解説では、レーススリップとバッファロープレイド。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/celine-ready-to-wear-spring-summer-2016-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "celine",
+    "season": "2017AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Celine",
+    "description": "リンク先ページの解説では、Phoebe Philo期。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/celine-ready-to-wear-fall-winter-2017-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "celine",
+    "season": "2020AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Celine",
+    "description": "リンク先ページの解説では、ウールケープ、ベルベットテイルコート、ブルジョワ的テーラリング。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/celine-ready-to-wear-fall-winter-2020-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "celine",
+    "season": "2026SS",
+    "category": "ready-to-wear",
+    "lineLabel": "Celine",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/celine-ready-to-wear-spring-summer-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "prada",
+    "season": "2024AW",
+    "category": "menswear",
+    "lineLabel": "Prada",
+    "description": "リンク先ページの解説では、ヘリンボーンウールのテーラリングと高彩度ビーニー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/prada-menswear-fall-winter-2024-milan",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "prada",
+    "season": "2025SS",
+    "category": "menswear",
+    "lineLabel": "Prada",
+    "description": "リンク先ページの解説では、短いニット丈とジップハードウェア。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/prada-menswear-spring-summer-2025-milan",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "jilsander",
+    "season": "2009SS",
+    "category": "ready-to-wear",
+    "lineLabel": "Jil Sander",
+    "description": "リンク先ページの解説では、厳格なテーラリングとフリンジ。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/jil-sander-ready-to-wear-spring-summer-2009-milan",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "jilsander",
+    "season": "2013AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Jil Sander",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/jil-sander-ready-to-wear-fall-winter-2013-milan",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "jilsander",
+    "season": "2026AW",
+    "category": "ready-to-wear",
+    "lineLabel": "Jil Sander",
+    "description": "リンク先ページの解説では、Men & Women（男女合同）コレクション。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/jil-sander-men-women-fall-winter-2026-milan",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "auralee",
+    "season": "2025AW",
+    "category": "menswear",
+    "lineLabel": "AURALEE",
+    "description": "リンク先ページの解説では、テキスタイルの密度、ダブルブレストコートとシアリング。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/auralee-menswear-fall-winter-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "doublet",
+    "season": "2025SS",
+    "category": "menswear",
+    "lineLabel": "doublet",
+    "description": "リンク先ページの解説では、遊びのあるサブバージョンと堅牢なアウター。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/doublet-menswear-spring-summer-2025-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "doublet",
+    "season": "2026SS",
+    "category": "menswear",
+    "lineLabel": "doublet",
+    "description": "リンク先ページの解説では、野菜刺繍や3Dフィッシュのニット等。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/doublet-menswear-spring-summer-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "doublet",
+    "season": "2026AW",
+    "category": "menswear",
+    "lineLabel": "doublet",
+    "description": "リンク先ページの解説では、厳格なウールテーラリングと反射フォイル。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/doublet-menswear-fall-winter-2026-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "facetasm",
+    "season": "2017SS",
+    "category": "menswear",
+    "lineLabel": "FACETASM",
+    "description": "リンク先ページの解説では、落合宏理のパリファッションウィーク・ランウェイデビュー。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/facetasm-menswear-spring-summer-2017-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "facetasm",
+    "season": "2018AW",
+    "category": "menswear",
+    "lineLabel": "FACETASM",
+    "description": "リンク先ページの解説では、触覚をテーマに、ウールデニムとテクニカルナイロン。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/facetasm-menswear-fall-winter-2018-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "facetasm",
+    "season": "2020SS",
+    "category": "menswear",
+    "lineLabel": "FACETASM",
+    "description": "リンク先ページの解説では、ワークウェアデニムとブライダルレースの対比。",
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/facetasm-menswear-spring-summer-2020-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
+  },
+  {
+    "brandId": "facetasm",
+    "season": "2024SS",
+    "category": "menswear",
+    "lineLabel": "FACETASM",
+    "description": null,
+    "links": [
+      {
+        "label": "NOWFASHION",
+        "url": "https://nowfashion.com/facetasm-menswear-spring-summer-2024-paris",
+        "verifiedAt": "2026-12-21",
+        "verifyNote": "2026-12-21にページを開き、ブランド／シーズン／カテゴリ一致を確認"
+      }
+    ]
   }
 ];
 

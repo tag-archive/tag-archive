@@ -378,8 +378,8 @@ test('Analyze dispatch for round-2 brands', () => {
   assert.strictEqual(w.supportLevel, 'full');
 });
 
-// 39. 全101ブランド: analyze経由でリンク6本・キーワード・対応レベルが揃う
-test('All 101 brands dispatch with 6 links', () => {
+// 39. 全102ブランド: analyze経由でリンク6本・キーワード・対応レベルが揃う
+test('All 102 brands dispatch with 6 links', () => {
   const samples: Record<string, string> = {
     cdg: 'PG-J001', margiela: '10 / 0052', yohji: 'HR-C80-002', undercover: 'UC2E4310',
     rick: 'RU02B2395-CF', issey: 'PP51JG584', dries: '252-010224-4020',
@@ -425,10 +425,10 @@ test('All 101 brands dispatch with 6 links', () => {
     limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019',
     wackomaria: '24FW-WMO-BL15', humanmade: 'HM30CS005', ladmusician: '2221-031',
     thesoloist: 'sj.0013AW22', ambush: 'BMAB023S23JER001', miharayasuhiro: 'A13BL054',
-    y3: 'EH2272', carharttwip: 'I032939-24S-D602'
+    y3: 'EH2272', carharttwip: 'I032939-24S-D602', nike: 'DD1391-100'
   };
   const ids = Object.keys(samples);
-  assert.strictEqual(ids.length, 101);
+  assert.strictEqual(ids.length, 102);
   ids.forEach(id => {
     const r = P.analyze(id as never, samples[id], '', 20000);
     assert.strictEqual(r.ok, true, id + ' should parse');
@@ -468,7 +468,8 @@ test('Boundary values for round-2 brands', () => {
   assert.ok(P.parseStoneIsland('121540223', '').confidence === 'low'); // 1994以前は資料揺れ
   assert.ok(P.parseStoneIsland('K1S156100015', '').season?.includes('2025SS'));
   const x = P.parseBalenciaga('115748 X', '');
-  assert.strictEqual(x.season, null); // Xは欠番
+  assert.ok(x.season?.includes('2019SS')); // Xは第2サイクルで使用（2026-12-21調査B）
+  assert.strictEqual(x.confidence, 'low');
   const badWeek = P.parseCeline('S-CU-9196', ''); // 第99週
   assert.strictEqual(badWeek.season, null);
   assert.ok(P.parseSaintLaurent('MAL657228 1321', '').season === null); // 13月
@@ -530,7 +531,8 @@ test('Chanel series, Dior Homme era, Gucci no-year', () => {
   assert.ok(P.parseDiorHomme('8E3110460187', '').alerts.some(a => a.text.includes('Van Assche')));
   assert.strictEqual(P.parseGucci('449661 525040', '').season, null);
   assert.ok(P.parseGucci('', '黒ラベル 027').season?.includes('2018年頃'));
-  assert.strictEqual(P.parseGucci('', '黒ラベル 040').season, null); // 係争中は保留
+  assert.ok(P.parseGucci('', '黒ラベル 040').season?.includes('2024年頃')); // 040-042=2024年頃（係争・low）
+  assert.strictEqual(P.parseGucci('', '黒ラベル 040').confidence, 'low');
 });
 
 // 47. Supreme / C.P. Company / Stüssy
@@ -727,7 +729,7 @@ test('New partial brands', () => {
   assert.ok((P.analyze('goldwin', 'GL23349').season || '').includes('2023年導入候補'));
   assert.ok((P.analyze('unused', 'US2419').season || '').includes('2024SS'));
   assert.ok((P.analyze('unused', 'US2419').season || '').includes('連番'));
-  assert.ok((P.analyze('unused', 'UW1134').season || '').includes('2023年'));
+  assert.ok((P.analyze('unused', 'UW1134').season || '').includes('2024SS')); // UW1127=2024SS掲載アンカー追加（調査A）
   assert.ok((P.analyze('mastermind', 'MW25S14-TS055-021').season || '').includes('2025SS候補'));
   assert.ok((P.analyze('zucca', 'ZU41FF414').season || '').includes('2024SS'));
   assert.ok((P.analyze('mercibeaucoup', 'MB83FF805').season || '').includes('2018AW'));
@@ -744,7 +746,7 @@ test('New checkpoint brands do not assert year', () => {
     neilbarrett: 'PBJT692S', woolrich: 'CFWOOU0483MBUT0001', ciota: 'PTLM-30STB',
     henderscheme: 'mip-28', porter: '622-76963', diesel: 'A0359409C51',
     limifeu: 'LR-P16-900', syte: 'US-T12-018', edwin: 'E403-86', nudiejeans: '112019',
-    y3: 'EH2272', carharttwip: 'I032939-24S-D602'
+    y3: 'EH2272', carharttwip: 'I032939-24S-D602', nike: 'DD1391-100'
   };
   Object.keys(cases).forEach(id => {
     const r = P.analyze(id, cases[id]);
@@ -875,7 +877,7 @@ test('Validation fix: checkpoint brands accept real forms', () => {
 test('Validation fix: goldwin/snowpeak/nanamica/lemaire/kenzo forms', () => {
   const gw = P.analyze('goldwin', 'GC44130');
   assert.strictEqual(gw.ok, true);
-  assert.ok((gw.season || '').includes('2024年導入候補'));
+  assert.strictEqual(gw.season, null); // 44は20〜27ガード外（2026-12-21調査C: 旧4文字目読みは誤判定源）
   assert.ok((P.analyze('snowpeak', 'DMA4-JK-25SU701').season || '').includes('2025SS'));
   assert.ok((P.analyze('nanamica', 'S25SA070E').season || '').includes('2025SS'));
   ['PA326DLD068BL760', 'BG0003DLL095BK999', 'PH2705'].forEach(code => {
@@ -897,11 +899,12 @@ test('Validation fix: EG/facetasm/isabel accept without season', () => {
     assert.strictEqual(r.ok, true, code);
     assert.strictEqual(r.season, null, code);
   });
-  ['RB JK M07', 'KR JK M02', 'MORK-TEE-UI08'].forEach(code => {
+  ['RB JK M07', 'MORK-TEE-UI08'].forEach(code => {
     const r = P.analyze('facetasm', code);
     assert.strictEqual(r.ok, true, code);
     assert.strictEqual(r.season, null, code);
   });
+  assert.ok(P.analyze('facetasm', 'KR JK M02').seasonCandidates.includes('2024AW')); // 調査Aで候補化
   ['78-08-96-08009', '19-080-410-0110', '78012301013'].forEach(code => {
     const r = P.analyze('isabelmarant', code);
     assert.strictEqual(r.ok, true, code);
@@ -1017,7 +1020,7 @@ test('R2: form acceptance', () => {
     edwin: ['CW373175', 'SN941892', '02311101291', 'E042283'],
     acnestudios: ['C40135 X92', 'CI0137-BM0', 'CL0298-BM0', 'FNMNTROU001003'],
     auralee: ['A95P03TN'],
-    facetasm: ['NAT-PT-U10'],
+    facetasm: ['RB-JK-M07'], // NAT/KR/SROは2026-12-21調査Aでシーズン候補化
     engineeredgarments: ['6-0601S'],
   };
   Object.keys(cases).forEach(id => {
@@ -1226,4 +1229,176 @@ test('Expansion 2026-12-21: 8 new brands', () => {
   // 既存深掘り
   assert.ok((P.analyze('thombrowne', 'MJC001A 00626 415').item || '').includes('ジャケット'));
   assert.ok(P.analyze('hyke', '17461').checkpoints.some(c => c.includes('17461')));
+});
+
+// 2026-12-21 調査A/B/C反映: 誤判定修正（必須）
+test('Research 2026-12-21: mandatory misjudgment fixes', () => {
+  // WTAPS中間コード緩和 + STM
+  assert.strictEqual(P.analyze('wtaps', '211GWDT-SHM02').season, '2021SS');
+  assert.strictEqual(P.analyze('wtaps', '241WVDT-SHM04').season, '2024SS');
+  assert.strictEqual(P.analyze('wtaps', '251CWDT-SHM03').season, '2025SS');
+  assert.ok((P.analyze('wtaps', '231ATDT-STM09S').item || '').includes('半袖'));
+  assert.strictEqual(P.analyze('neighborhood', '252SZNH-JKM06').season, '2025AW');
+  // kolor PLライン
+  const pl = P.analyze('kolor', '18WPL-C07107S');
+  assert.strictEqual(pl.ok, true); assert.strictEqual(pl.season, '2018AW');
+  assert.ok((pl.line || '').includes('PL'));
+  assert.strictEqual(P.analyze('kolor', '15WBM-J05143S').confidence, 'high');
+  // WACKO FWE / AMBUSH 8桁 / HYKE色番 / Soloistシーズンなし / PORTER HEAD PORTER
+  assert.ok((P.analyze('wackomaria', '25FWE-WMC-SS03').season || '').includes('2025AW'));
+  assert.ok((P.analyze('wackomaria', '25FW-WMO-DC03').item || '').includes('Dickies'));
+  const amb = P.analyze('ambush', '12115757');
+  assert.strictEqual(amb.ok, true); assert.strictEqual(amb.season, null);
+  assert.ok(!(amb.line || '').includes('ジュエリー'));
+  const hyke = P.analyze('hyke', '17461-0101');
+  assert.strictEqual(hyke.ok, true); assert.ok((hyke.item || '').includes('M-65'));
+  const solo = P.analyze('thesoloist', 'sg.0264');
+  assert.strictEqual(solo.ok, true); assert.strictEqual(solo.season, null);
+  assert.ok((P.analyze('thesoloist', 'sj.0036AW25').item || '').includes('ジャケット'));
+  assert.ok((P.analyze('thesoloist', 'sc.0004SS25').item || '').includes('Tシャツ'));
+  const head = P.analyze('porter', '47000487');
+  assert.strictEqual(head.ok, true); assert.ok((head.line || '').includes('HEAD PORTER'));
+  assert.ok((P.analyze('porter', '703-12345').item || '').includes('HEAT'));
+  assert.ok((P.analyze('porter', '376-12345').item || '').includes('PX TANKER'));
+  // COMOLIカテゴリ+確度+整合チェック
+  const comoli = P.analyze('comoli', 'B01-01020');
+  assert.strictEqual(comoli.confidence, 'medium');
+  assert.ok((comoli.item || '').includes('ジャケット'));
+  assert.ok((P.analyze('comoli', 'B01-06013').item || '').includes('ニット'));
+  const comoliBad = P.analyze('comoli', 'V03-01020');
+  assert.strictEqual(comoliBad.confidence, 'low');
+  assert.ok(comoliBad.alerts.some(a => a.level === 'alert'));
+  // goldwin年読みガード
+  assert.strictEqual(P.analyze('goldwin', 'GM09300').season, null);
+  assert.strictEqual(P.analyze('goldwin', 'GM79355P').season, null);
+  assert.ok((P.analyze('goldwin', 'GL26338').season || '').includes('2026年導入候補'));
+  assert.ok((P.analyze('goldwin', 'GL25337').season || '').includes('2025年導入候補'));
+  // gucci 037-042
+  assert.ok((P.analyze('gucci', '037').season || '').includes('2023年頃'));
+  assert.ok((P.analyze('gucci', '040').season || '').includes('2024年頃'));
+  assert.strictEqual(P.analyze('gucci', '037').confidence, 'low');
+  assert.ok((P.analyze('gucci', 'G033123456').season || '').includes('2021年頃'));
+  // stoneisland Junior Certilogo
+  const juniorOld = P.analyze('stoneisland', '711664123'); // 2019AW Junior
+  assert.ok(juniorOld.alerts.some(a => a.text.includes('2020AW')));
+  assert.ok(!juniorOld.alerts.some(a => a.text.includes('2014SS以降はCertilogo')));
+  // snowpeak SPF/新形式
+  const spf = P.analyze('snowpeak', 'SPF-JK-25AU903');
+  assert.ok((spf.line || '').includes('Fly Fishing'));
+  assert.ok(!spf.alerts.some(a => a.text.includes('別注品の可能性')));
+  assert.ok((P.analyze('snowpeak', 'SPF-SH-25AU901').item || '').includes('シャツ'));
+  const spNew = P.analyze('snowpeak', '100261JK11');
+  assert.strictEqual(spNew.ok, true); assert.strictEqual(spNew.season, null);
+  // y3旧形式
+  assert.strictEqual(P.analyze('y3', 'B35673').ok, true);
+  assert.strictEqual(P.analyze('y3', 'S82123').ok, true);
+  assert.ok((P.analyze('y3', 'S82123', '09/16').season || '').includes('2016年9月'));
+  // fearofgod末尾
+  const fogKids = P.analyze('fearofgod', '785SP262041K');
+  assert.strictEqual(fogKids.ok, true);
+  assert.ok((fogKids.item || '').includes('キッズ'));
+  assert.ok((P.analyze('fearofgod', '125SP242050F').item || '').includes('Tシャツ'));
+  // arcteryx製造年月
+  assert.ok((P.analyze('arcteryx', 'X000005154 - 140341 - 09/22').season || '').includes('2022年9月製造'));
+  assert.ok((P.analyze('arcteryx', 'X000007319', '10/18').season || '').includes('2018年10月製造'));
+  // balenciagaシーズンレター継続
+  assert.ok(P.analyze('balenciaga', '115748 Z').seasonCandidates.includes('2018SS'));
+  assert.ok(P.analyze('balenciaga', '115748 Z').seasonCandidates.includes('2005AW'));
+  assert.ok(P.analyze('balenciaga', '115748 W').seasonCandidates.includes('2019AW'));
+  assert.ok(P.analyze('balenciaga', '115748 S').seasonCandidates.includes('2021AW'));
+  // chalayan判定順バグ
+  assert.ok((P.analyze('chalayan', 'Chalayan by Hussein Chalayan').line || '').includes('by Hussein'));
+  assert.ok((P.analyze('chalayan', 'Grey Label').line || '').includes('Grey'));
+  // anndemeulemeester 961
+  assert.ok((P.analyze('anndemeulemeester', '961').season || '').includes('1996SS'));
+  assert.ok(!(P.analyze('anndemeulemeester', '961').season || '').includes('2096'));
+  assert.ok(P.analyze('anndemeulemeester', '1902', 'BLANCHE').alerts.some(a => a.text.includes('2008年開始')));
+  // mcqueen UP60
+  const mcq = P.analyze('mcqueen', 'UP60 2015 00319');
+  assert.strictEqual(mcq.ok, true); assert.ok((mcq.line || '').includes('McQ メンズ'));
+  // acnestudiosカテゴリ辞書
+  assert.ok((P.analyze('acnestudios', 'FN-WN-KNIT000572').item || '').includes('ニット'));
+  assert.ok((P.analyze('acnestudios', 'FN-MN-SHIR000972').item || '').includes('シャツ'));
+  assert.ok((P.analyze('acnestudios', 'FN-WN-5PKT000313').item || '').includes('5ポケット'));
+  assert.ok((P.analyze('acnestudios', 'FN-WN-OUTW001065', 'FW25').season || '').includes('2025AW'));
+  // lemaire DR/SK
+  assert.ok((P.analyze('lemaire', 'DR1092 LF839 PU807').item || '').includes('ドレス'));
+  assert.ok((P.analyze('lemaire', 'SK288 LF839 WH048').item || '').includes('スカート'));
+});
+
+// 2026-12-21 調査A/B/C反映: 辞書追加・形式受付・確度調整
+test('Research 2026-12-21: dictionaries, form acceptance, confidence', () => {
+  // A: sacai/visvim/kapital/sophnet/WM/nonnative/facetasm/hysteric/humanmade/mihara
+  assert.ok((P.analyze('sacai', '25-07826').line || '').includes('未検証'));
+  const visShoe = P.analyze('visvim', '0125201001002');
+  assert.strictEqual(visShoe.confidence, 'low');
+  assert.ok((P.analyze('kapital', 'K2310LJ090').season || '').includes('2023年'));
+  assert.ok(!(P.analyze('kapital', 'K2310LJ090').season || '').includes('秋冬寄り'));
+  assert.ok((P.analyze('kapital', 'K2504SC160').item || '').includes('シャツ'));
+  const sophItem = P.analyze('sophnet', '142520371104');
+  assert.strictEqual(sophItem.ok, true); assert.strictEqual(sophItem.season, null);
+  assert.ok((P.analyze('whitemountaineering', 'WM2573816').item || '').includes('シューズ'));
+  assert.ok((P.analyze('whitemountaineering', 'WM2573206').item || '').includes('ジャケット'));
+  assert.strictEqual(P.analyze('nonnative', 'NN-JU4852').confidence, 'medium');
+  assert.ok(P.analyze('facetasm', 'NAT-JK-M12').seasonCandidates.includes('2025SS'));
+  assert.ok(P.analyze('facetasm', 'KR-PT-M01').seasonCandidates.includes('2024AW'));
+  assert.strictEqual(P.analyze('facetasm', 'RB-JK-M07').season, null);
+  assert.ok((P.analyze('hystericglamour', '02251CT21').item || '').includes('Tシャツ'));
+  assert.strictEqual(P.analyze('hystericglamour', '4AP-1251').ok, true);
+  assert.strictEqual(P.analyze('humanmade', 'HM29SH026').confidence, 'low');
+  assert.ok((P.analyze('miharayasuhiro', 'A14SH088').season || '').includes('2025SS'));
+  assert.strictEqual(P.analyze('miharayasuhiro', 'A14FW701').confidence, 'low');
+  assert.ok((P.analyze('ciota', 'PTLM-25BG').item || '').includes('パンツ'));
+  assert.ok(P.analyze('henderscheme', 'mip-01').alerts.some(a => a.text.includes('2011SS')));
+  assert.strictEqual(P.analyze('henderscheme', 'wt-rc-fbf').ok, true);
+  assert.ok((P.analyze('mercibeaucoup', 'MB83FF805').item || '').includes('パンツ'));
+  assert.strictEqual(P.analyze('tsumorichisato', 'TM91-JK702').confidence, 'medium');
+  // B: helmut/gaultier/westwood/celine/prada/bottega/apc/loewe/valentino/amiparis/diesel
+  assert.ok((P.analyze('helmut', 'HELMUT LANG JEANS', '06/1998').season || '').includes('1998年6月'));
+  assert.ok((P.analyze('gaultier', "JEAN'S PAUL GAULTIER").season || '').includes('2004'));
+  assert.ok((P.analyze('gaultier', 'SOLEIL').line || '').includes('Soleil'));
+  assert.ok((P.analyze('westwood', 'RED+MAN GOLD').line || '').includes('RED+MAN'));
+  assert.ok((P.analyze('celine', 'SCU3196').season || '').includes('2016年'));
+  assert.strictEqual(P.analyze('prada', '2019').season, null); // 文脈なし4桁は年と読まない
+  assert.ok((P.analyze('miumiu', '5BB117 2CRW F0002').item || '').includes('モデル'));
+  assert.strictEqual(P.analyze('bottega', '2020').season, null);
+  assert.ok((P.analyze('bottega', '192931 VFFA1 1000 2007').season || '').includes('2007年'));
+  assert.ok((P.analyze('apc', 'ETE 24').season || '').includes('2024SS'));
+  assert.strictEqual(P.analyze('loewe', '265005').season, null); // 中央50は範囲外
+  assert.ok((P.analyze('loewe', '26 23 05').season || '').includes('2023年'));
+  assert.ok((P.analyze('valentino', 'LW0B0122NAP').item || '').includes('バッグ'));
+  assert.ok((P.analyze('amiparis', 'H25UKC367-018').season || '').includes('未検証'));
+  assert.ok((P.analyze('diesel', 'A0359409C51').item || '').includes('SLEENKER'));
+  assert.ok((P.analyze('maisonkitsune', 'MM00313KM0321P199').item || '').includes('モデル'));
+  // C: chanel/fendi/auralee/cpcompany/moncler/patagonia/tnf/cg/woolrich/offwhite/levis/nudie
+  assert.ok((P.analyze('chanel', '23A').season || '').includes('2023年'));
+  assert.strictEqual(P.analyze('fendi', '8BH185-68B-168-3355').ok, true);
+  assert.ok((P.analyze('auralee', 'A24AJ01MG').item || '').includes('ジャケット'));
+  assert.ok((P.analyze('cpcompany', '07CMTS099A').season || '').includes('2019AW'));
+  assert.ok((P.analyze('cpcompany', '20CMOW005A').item || '').includes('アウター'));
+  const mon = P.analyze('moncler', 'G20931A00109');
+  assert.ok(mon.seasonCandidates.includes('2021AW'));
+  assert.ok((mon.item || '').includes('ウィメンズ'));
+  assert.ok(!P.analyze('patagonia', '23056F9', 'カラーコードあり').seasonCandidates.some(c => c.startsWith('198')));
+  assert.ok((P.analyze('thenorthface', 'NDW92555').item || '').includes('レディース'));
+  assert.ok((P.analyze('canadagoose', '2506L').item || '').includes('Kensington'));
+  assert.strictEqual(P.analyze('canadagoose', '4660M', 'CL2558986').confidence, 'low');
+  assert.ok((P.analyze('woolrich', 'CFWOOU0483MBUT0001', 'WOOLEN MILLS').season || '').includes('2006年以降'));
+  assert.ok((P.analyze('offwhite', 'OMBB034E18').season || '').includes('2018年候補'));
+  assert.strictEqual(P.analyze('levis', '501', '大文字E ケアタグあり').season, null);
+  assert.ok((P.analyze('nudiejeans', 'Lean Dean').item || '').includes('スリムテーパード'));
+  assert.ok((P.analyze('thombrowne', 'MJC001A-F0920-001').item || '').includes('ジャケット'));
+  assert.ok((P.analyze('supreme', 'FW26KN53').item || '').includes('ニット'));
+});
+
+
+test('NIKE style code and production dates', () => {
+  const r = P.analyze('nike', 'DD1391-100', '05/12/21-07/08/21');
+  assert.strictEqual(r.ok, true);
+  assert.ok(r.season?.includes('2021'));
+  const a = P.analyze('nike', 'CW2288-111', 'SP20');
+  assert.ok(a.season?.includes('2020'));
+  const bare = P.analyze('nike', '555088-101');
+  assert.strictEqual(bare.ok, true);
+  assert.strictEqual(bare.season, null);
 });

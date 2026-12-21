@@ -99,7 +99,8 @@ export type BrandId =
   | "ambush"
   | "miharayasuhiro"
   | "y3"
-  | "carharttwip";
+  | "carharttwip"
+  | "nike";
 
 export type Confidence = "high" | "medium" | "low";
 export type SupportLevel = "full" | "partial";

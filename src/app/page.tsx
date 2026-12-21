@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import AdSlot from "@/components/AdSlot";
+import BookmarkNote from "@/components/BookmarkNote";
 import ImageResultCard from "@/components/ImageResultCard";
 import ImageSearchPanel from "@/components/ImageSearchPanel";
 import ResultCard from "@/components/ResultCard";
@@ -43,7 +44,7 @@ export default function Home() {
       <div ref={topRef} className="mb-10 mt-4">
         <div className="flex items-baseline justify-between border-b border-ink pb-3">
           <span className="micro-label">Archive Index</span>
-          <span className="micro-label font-mono-num">No. 001 — 101 Brands</span>
+          <span className="micro-label font-mono-num">No. 001 — 102 Brands</span>
         </div>
         <h1 className="font-display mb-3 mt-8 text-[34px] font-medium leading-[1.35] tracking-[0.08em]">
           TAG ARCHIVE
@@ -74,6 +75,7 @@ export default function Home() {
           <ImageResultCard result={imageResult} onBack={backToTop} />
         )}
         {result && <ResultCard result={result} onBack={backToTop} />}
+        {(imageResult || result) && <BookmarkNote />}
       </div>
 
       <footer className="mt-5 text-xs text-sub">

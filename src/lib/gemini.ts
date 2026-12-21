@@ -100,7 +100,7 @@ export async function analyzeImage(
     "You are analyzing a photo for a designer vintage clothing archive checker.",
     "First classify the image:",
     '- "tag": a care label / quality tag / brand tag close-up where text codes are readable',
-    '- "product": a garment, bag, or shoes product photo',
+- "product": a garment, bag, or shoes product photo. This includes marketplace listing screenshots (e.g. Mercari): if the image is an app screenshot, ignore all app UI (buttons, prices, like counts, seller info, navigation) and analyze only the product photo area. If a listing title text is visible, use it as a clue for brand/item name (e.g. a title mentioning A.P.C. elbow-patch knit) and note in confidenceNote that the title was used. A product photo without any tag must still be classified "product" and estimated (brand if evidence, category, color, details) — never "unknown" just because no tag is visible.',
     '- "unknown": neither, or too unclear to judge',
     "",
     "Rules:",

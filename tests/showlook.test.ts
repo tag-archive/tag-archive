@@ -25,7 +25,10 @@ test("showlook data integrity: verified https collection urls only", () => {
     assert.match(e.season, /^(19|20)\d{2}(SS|AW)$/);
     assert.ok(e.links.length > 0);
     for (const l of e.links) {
-      assert.match(l.url, /^https:\/\/(www\.vogue\.com\/fashion-shows\/|nowfashion\.com\/)/);
+      assert.match(
+        l.url,
+        /^https:\/\/(www\.vogue\.com\/fashion-shows\/|nowfashion\.com\/|hypebeast\.com\/|www\.fashion-press\.net\/collections\/|www\.nssmag\.com\/|www\.malemodelscene\.net\/|theimpression\.com\/)/,
+      );
       assert.match(l.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
     }
     // AI生成・転載禁止: 画像フィールドを持たない
@@ -54,4 +57,34 @@ test("showlook lookup: candidate seasons", () => {
   const r = lookupShowLook(fakeResult({ seasonCandidates: ["1997SS", "2007SS"] }));
   assert.strictEqual(r.cards.length, 1);
   assert.strictEqual(r.isCandidate, true);
+});
+
+test("showlook 2026-12-21 expansion: 64 entries / 19 brands added", () => {
+  const added = SHOW_LOOK_ENTRIES.filter((e) =>
+    e.links.every((l) => l.verifiedAt === "2026-12-21"),
+  );
+  assert.strictEqual(added.length, 64);
+  assert.strictEqual(new Set(added.map((e) => e.brandId)).size, 19);
+  assert.strictEqual(SHOW_LOOK_ENTRIES.length, 143);
+  assert.strictEqual(new Set(SHOW_LOOK_ENTRIES.map((e) => e.brandId)).size, 25);
+  // humanmade / carharttwip は確認済みコレクションページなしのため未登録
+  assert.ok(!added.some((e) => e.brandId === "humanmade" || e.brandId === "carharttwip"));
+});
+
+test("showlook lookup: newly added brand season shows card", () => {
+  const r = lookupShowLook(fakeResult({ brand: "miharayasuhiro", season: "2024SS" }));
+  assert.strictEqual(r.cards.length, 1);
+  assert.strictEqual(r.isCandidate, false);
+  assert.strictEqual(r.cards[0].category, "menswear");
+});
+
+test("showlook co-ed entries: category judgment recorded in description", () => {
+  const raf = SHOW_LOOK_ENTRIES.find((e) => e.brandId === "rafsimons" && e.season === "2021AW");
+  assert.ok(raf);
+  assert.strictEqual(raf.category, "menswear");
+  assert.match(raf.description ?? "", /男女共用/);
+  const jil = SHOW_LOOK_ENTRIES.find((e) => e.brandId === "jilsander" && e.season === "2026AW");
+  assert.ok(jil);
+  assert.strictEqual(jil.category, "ready-to-wear");
+  assert.match(jil.description ?? "", /男女合同/);
 });
