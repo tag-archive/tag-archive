@@ -10,8 +10,20 @@ import type { AiSupplement, ParseResult, TagOcrResult } from "@/types/archive";
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
+function geminiApiKey(): string | undefined {
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
+  try {
+    // Cloudflare Workers: secrets live on the env binding, not process.env.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { getCloudflareContext } = require("@opennextjs/cloudflare");
+    return getCloudflareContext().env.GEMINI_API_KEY as string | undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function hasGeminiKey(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY);
+  return Boolean(geminiApiKey());
 }
 
 interface GeminiPart {
@@ -20,7 +32,7 @@ interface GeminiPart {
 }
 
 async function generateJson(parts: GeminiPart[]): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = geminiApiKey();
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured");
   const res = await fetch(`${GEMINI_BASE}/models/${GEMINI_MODEL}:generateContent`, {
     method: "POST",
