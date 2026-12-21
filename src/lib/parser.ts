@@ -3725,9 +3725,8 @@ export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
  *   削除され販売状態で絞り込めない（売り切れ・販売中が混在）→ 1本化し正直な表記に
  * - ヤフオク / 楽天市場: 動作
  * - セカンドストリート: bot壁（Access Denied）で未検証。現形式を維持
- * - RAGTAG: /search?q= 等のキーワード用パラメータは無視され全件一覧になる。
- *   ブランド絞り込みは ?br=ブランド名 形式。キーワード用パラメータは未特定のため
- *   ブランド一覧リンクとして出す
+ * - RAGTAG: キーワード検索は ?fr=キーワード（2026-12-21実ブラウザ検証。
+ *   ?br= は数値ブランドID専用で、ブランド名を渡すと効かない）
  * - Kindal: 旧形式 /products/list?name= は404。/search?q= が動作（実商品ヒット確認）
  */
 
@@ -3835,7 +3834,7 @@ export function buildSearchLinks(keyword: string, brandName: string): SearchLink
     { label: "メルカリ（売り切れ含む検索）", url: `https://jp.mercari.com/search?keyword=${q}` },
     { label: "ヤフオク（落札相場・出品）", url: `https://auctions.yahoo.co.jp/search/search?p=${q}` },
     { label: "セカンドストリート オンライン", url: `https://www.2ndstreet.jp/search?keyword=${q}` },
-    { label: "RAGTAG オンライン（ブランド一覧）", url: `https://www.ragtag.jp/search?br=${br}` },
+    { label: "RAGTAG オンライン", url: `https://www.ragtag.jp/search?fr=${q}` },
     { label: "Kindal（カインドオル）オンライン", url: `https://shop.kind.co.jp/search?q=${q}` },
     { label: "楽天市場", url: `https://search.rakuten.co.jp/search/mall/${q}/` },
   ];
