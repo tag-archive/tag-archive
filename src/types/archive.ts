@@ -91,7 +91,15 @@ export type BrandId =
   | "limifeu"
   | "syte"
   | "edwin"
-  | "nudiejeans";
+  | "nudiejeans"
+  | "wackomaria"
+  | "humanmade"
+  | "ladmusician"
+  | "thesoloist"
+  | "ambush"
+  | "miharayasuhiro"
+  | "y3"
+  | "carharttwip";
 
 export type Confidence = "high" | "medium" | "low";
 export type SupportLevel = "full" | "partial";
