@@ -3,6 +3,7 @@
 import AdSlot from "@/components/AdSlot";
 import ExternalLinksPanel from "@/components/ExternalLinksPanel";
 import ResultCard from "@/components/ResultCard";
+import ShareButton from "@/components/ShareButton";
 import type { AnalyzeImageResponse } from "@/types/archive";
 
 /*
@@ -192,6 +193,18 @@ export default function ImageResultCard({
       </h2>
       <p className="mt-0 text-xs text-sub">検索キーワード：{e.searchKeyword}</p>
       <ExternalLinksPanel links={e.links} />
+
+      <ShareButton
+        payload={{
+          brand: e.brandName,
+          line: headline,
+          season: e.eraHint,
+          item: e.category,
+          price: e.priceRange
+            ? `${yen(e.priceRange.min)}〜${yen(e.priceRange.max)}`
+            : null,
+        }}
+      />
 
       <div className="mt-4">
         <AdSlot />

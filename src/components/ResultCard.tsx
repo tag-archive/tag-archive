@@ -2,7 +2,9 @@
 
 import AdSlot from "@/components/AdSlot";
 import ExternalLinksPanel from "@/components/ExternalLinksPanel";
+import ShareButton from "@/components/ShareButton";
 import ShowLookCard from "@/components/ShowLookCard";
+import { BRANDS } from "@/data/brands";
 import type { AnalyzeResponse } from "@/types/archive";
 
 function yen(n: number): string {
@@ -128,6 +130,23 @@ export default function ResultCard({
           </span>
         </Row>
       </dl>
+
+      <ShareButton
+        payload={{
+          brand: BRANDS.find((b) => b.id === result.brand)?.label,
+          line: result.line,
+          season:
+            result.season ??
+            (result.seasonCandidates.length
+              ? result.seasonCandidates.join(" / ")
+              : null),
+          code: result.code,
+          item: result.item,
+          price: result.priceRange
+            ? `${yen(result.priceRange.min)}〜${yen(result.priceRange.max)}`
+            : null,
+        }}
+      />
 
       <ShowLookCard result={result} />
 

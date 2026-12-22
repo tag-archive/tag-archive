@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test tests/parser.test.ts tests/showlook.test.ts tests/image-analysis.test.ts",
+    "test": "tsx --test tests/parser.test.ts tests/showlook.test.ts tests/image-analysis.test.ts tests/share.test.ts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
