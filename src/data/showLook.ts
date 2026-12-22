@@ -2197,6 +2197,7 @@ const VOGUE_SEASON_TABLE: VogueSeasonRow[] = [
   { brandId: "burberry", slug: "burberry-prorsum", lineLabel: "Burberry Prorsum", readyToWear: "2000AW 2000SS 2001AW 2001SS 2002AW 2002SS 2003AW 2003SS 2004AW 2004SS 2005AW 2005SS 2006AW 2006SS 2007AW 2007SS 2008AW 2008SS 2009AW 2009SS 2010AW 2010SS 2011AW 2011SS 2012AW 2012SS 2013AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2016SS 2017AW 2017SS 2018AW 2019AW 2019SS 2020AW 2020SS 2021AW 2021SS 2022AW 2022SS 2023AW 2023SS 2024AW 2024SS 2025AW 2025SS 2026AW", menswear: "2005AW 2005SS 2006AW 2006SS 2007AW 2007SS 2008AW 2008SS 2009SS 2010AW 2010SS 2011AW 2011SS 2012AW 2012SS 2013AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2016SS 2017AW 2017SS 2018AW 2019AW 2019SS 2020AW 2020SS 2021AW 2021SS 2022AW 2022SS" },
   { brandId: "cdg", slug: "comme-des-garcons", lineLabel: "COMME des GARÇONS", readyToWear: "1991SS 1993AW 1993SS 1994AW 1994SS 1996AW 1996SS 1997AW 1998AW 1998SS 1999AW 1999SS 2000AW 2000SS 2001AW 2001SS 2002AW 2002SS 2003AW 2003SS 2004AW 2004SS 2005AW 2005SS 2006AW 2006SS 2007SS 2008AW 2008SS 2009AW 2009SS 2010AW 2010SS 2011AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2016SS 2017AW 2017SS 2019SS 2020AW 2020SS 2021SS 2022AW 2022SS 2023AW 2023SS 2024AW 2024SS 2025SS 2026AW", menswear: "2009AW" },
   { brandId: "cdg", slug: "comme-des-garcons-homme-plus", lineLabel: "COMME des GARÇONS HOMME PLUS", readyToWear: "", menswear: "2007AW 2010SS 2013SS 2016AW 2016SS 2017AW 2017SS 2018AW 2018SS 2019AW 2019SS 2020AW 2020SS 2021AW 2021SS 2022AW 2022SS 2023AW 2023SS 2024AW 2024SS 2025AW 2025SS 2026AW" },
+  { brandId: "cdg", slug: "comme-des-garcons-shirt", lineLabel: "COMME des GARÇONS SHIRT", readyToWear: "", menswear: "2022SS 2023AW 2023SS 2024AW 2024SS 2025AW 2025SS 2026AW 2026SS" },
   { brandId: "celine", slug: "celine", lineLabel: "CELINE", readyToWear: "2000AW 2000SS 2001AW 2001SS 2002AW 2002SS 2003AW 2003SS 2004AW 2004SS 2005AW 2005SS 2006AW 2006SS 2007AW 2007SS 2008AW 2008SS 2009SS 2010AW 2010SS 2011AW 2011SS 2012AW 2012SS 2013AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2017SS 2018AW 2018SS 2019AW 2019SS 2020SS 2021AW 2021SS 2026AW", menswear: "2019AW 2019SS 2020SS 2021AW 2021SS 2022SS 2023SS" },
   { brandId: "chalayan", slug: "chalayan", lineLabel: "Chalayan", readyToWear: "1995AW 1998SS 2000AW 2000SS 2001SS 2002AW 2002SS 2003AW 2003SS 2004AW 2004SS 2005AW 2005SS 2006AW 2006SS 2007AW 2007SS 2008AW 2009AW 2009SS 2010AW 2010SS 2011AW 2011SS 2012AW 2012SS 2013AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2016SS 2017AW 2017SS 2018AW 2018SS 2019AW 2019SS 2020AW 2020SS", menswear: "2006AW 2006SS 2007SS 2015AW 2015SS 2016AW 2016SS 2017AW 2018AW 2018SS 2019AW 2019SS 2020AW 2020SS" },
   { brandId: "chanel", slug: "chanel", lineLabel: "CHANEL", readyToWear: "1991AW 1992SS 1993SS 1994AW 1994SS 1995SS 1996SS 1999AW 2000AW 2002SS 2003AW 2004AW 2004SS 2005AW 2005SS 2006AW 2006SS 2007AW 2007SS 2008AW 2008SS 2009AW 2009SS 2010AW 2010SS 2011AW 2011SS 2012AW 2012SS 2013AW 2013SS 2014AW 2014SS 2015AW 2015SS 2016AW 2016SS 2017AW 2017SS 2018AW 2018SS 2019AW 2019SS 2020AW 2020SS 2021AW 2021SS 2022AW 2022SS 2023AW 2023SS 2024AW 2024SS 2025AW 2025SS 2026AW", menswear: "" },
@@ -2257,7 +2258,7 @@ const VOGUE_SEASON_TABLE: VogueSeasonRow[] = [
 
 function expandVogueSeasonTable(): ShowLookEntry[] {
   const seen = new Set(
-    CURATED_SHOW_LOOK_ENTRIES.map((e) => `${e.brandId}:${e.season}:${e.category}`),
+    CURATED_SHOW_LOOK_ENTRIES.map((e) => `${e.brandId}:${e.season}:${e.category}:${e.lineLabel}`),
   );
   const out: ShowLookEntry[] = [];
   for (const row of VOGUE_SEASON_TABLE) {
@@ -2267,7 +2268,7 @@ function expandVogueSeasonTable(): ShowLookEntry[] {
     ] as const;
     for (const [category, seasons] of categories) {
       for (const season of seasons.split(" ").filter(Boolean)) {
-        const key = `${row.brandId}:${season}:${category}`;
+        const key = `${row.brandId}:${season}:${category}:${row.lineLabel}`;
         if (seen.has(key)) continue;
         seen.add(key);
         const vogueSeason = season.endsWith("SS")
@@ -2312,6 +2313,44 @@ function preferredCategory(line: string | null): string | null {
   return null;
 }
 
+
+/**
+ * ライン取り違え防止: 結果ラインとカードのライン名のどちらか一方だけに
+ * サブライン名が含まれる場合は不一致として出さない。
+ * 例: HOMME DEUXの結果にHOMME PLUSのコレクションを出さない
+ * （HOMME DEUXのVogueページは実在確認できず未登録）。
+ * MM6/Y's/DRKSHDW等のディフュージョン・サブラインも同様。
+ */
+const SUBLINE_PHRASES = [
+  "HOMME PLUS", "HOMME DEUX", "SHIRT", "BLACK COMME", "PLAY COMME",
+  "TRICOT", "JUNYA", "NOIR KEI", "ROBE DE CHAMBRE", "MM6", "ARTISANAL",
+  "Y'S", "GROUND Y", "B YOHJI", "S'YTE", "DRKSHDW", "LILIES", "HUNROD",
+  "FOREVER", "MCQ", "RAF BY RAF", "HELMUT LANG JEANS", "JIL SANDER+",
+  "ESSENTIALS", "GRENOBLE", "GAMME ROUGE", "PRORSUM", "BLUE LABEL",
+  "BLACK LABEL", "BURBERRY BRIT", "REDVALENTINO", "KENZO JEANS",
+  "KENZO JUNGLE", "KENZO GOLF", "THE SHEPHERD", "MADSTORE",
+  "UNDERCOVER PRE", "UNDERCOVER BASIC", "PLEATS PLEASE", "HOMME PLISSE",
+  "BAO BAO", "HAAT", "IM MEN", "DIOR HOMME", "SAINT LAURENT RIVE",
+];
+
+function normalizeLine(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/\s+/g, " ");
+}
+
+function lineMatches(resultLine: string | null, entry: ShowLookEntry): boolean {
+  if (!resultLine) return true;
+  const r = normalizeLine(resultLine);
+  const e = normalizeLine(entry.lineLabel);
+  for (const phrase of SUBLINE_PHRASES) {
+    if (r.includes(phrase) !== e.includes(phrase)) return false;
+  }
+  return true;
+}
+
 export function lookupShowLook(result: AnalyzeResponse): {
   cards: ShowLookEntry[];
   isCandidate: boolean;
@@ -2320,7 +2359,11 @@ export function lookupShowLook(result: AnalyzeResponse): {
   const pref = preferredCategory(result.line);
   const find = (season: string): ShowLookEntry | null => {
     const hits = SHOW_LOOK_ENTRIES.filter(
-      (e) => e.brandId === result.brand && e.season === season && e.links.length > 0,
+      (e) =>
+        e.brandId === result.brand &&
+        e.season === season &&
+        e.links.length > 0 &&
+        lineMatches(result.line, e),
     );
     if (hits.length === 0) return null;
     if (pref) {

@@ -34,7 +34,7 @@ test("showlook data integrity: verified https collection urls only", () => {
     // AI生成・転載禁止: 画像フィールドを持たない
     assert.ok(!("thumbnail" in e) && !("image" in e) && !("imageUrl" in e));
   }
-  const keys = SHOW_LOOK_ENTRIES.map((e) => `${e.brandId}:${e.season}:${e.category}`);
+  const keys = SHOW_LOOK_ENTRIES.map((e) => `${e.brandId}:${e.season}:${e.category}:${e.lineLabel}`);
   assert.strictEqual(new Set(keys).size, keys.length);
 });
 
@@ -91,9 +91,9 @@ test("showlook 2026-12-22 expansion: 3253 Vogue entries / 64 brands added", () =
   const added = SHOW_LOOK_ENTRIES.filter((e) =>
     e.links.every((l) => l.verifiedAt === "2026-12-22"),
   );
-  assert.strictEqual(added.length, 3253);
+  assert.strictEqual(added.length, 3262);
   assert.strictEqual(new Set(added.map((e) => e.brandId)).size, 64);
-  assert.strictEqual(SHOW_LOOK_ENTRIES.length, 3396);
+  assert.strictEqual(SHOW_LOOK_ENTRIES.length, 3405);
   assert.strictEqual(new Set(SHOW_LOOK_ENTRIES.map((e) => e.brandId)).size, 67);
   assert.ok(
     added.every((e) =>
@@ -114,4 +114,56 @@ test("showlook lookup: 2026-12-22 added brands/seasons show card", () => {
   );
   assert.strictEqual(cdgMens.cards.length, 1);
   assert.strictEqual(cdgMens.cards[0].category, "menswear");
+});
+
+test("showlook line guard: subline result does not show another line collection", () => {
+  // HOMME DEUX (DC-B023 2019SS) に HOMME PLUS を出さない
+  const deux = lookupShowLook(
+    fakeResult({ brand: "cdg", season: "2019SS", line: "COMME des GARÇONS HOMME DEUX" }),
+  );
+  assert.strictEqual(deux.cards.length, 0);
+  // HOMME PLUS 本人は出る
+  const plus = lookupShowLook(
+    fakeResult({ brand: "cdg", season: "2019SS", line: "COMME des GARÇONS HOMME PLUS" }),
+  );
+  assert.strictEqual(plus.cards.length, 1);
+  assert.match(plus.cards[0].links[0].url, /comme-des-garcons-homme-plus$/);
+  // メインライン結果に PLUS を出さず、本ラインを出す
+  const main = lookupShowLook(
+    fakeResult({ brand: "cdg", season: "2019SS", line: "COMME des GARÇONS（メインライン）" }),
+  );
+  assert.strictEqual(main.cards.length, 1);
+  assert.match(main.cards[0].links[0].url, /ready-to-wear\/comme-des-garcons$/);
+  // SHIRT は SHIRT のページ
+  const shirt = lookupShowLook(
+    fakeResult({ brand: "cdg", season: "2024SS", line: "COMME des GARÇONS SHIRT（2021AW〜）" }),
+  );
+  assert.strictEqual(shirt.cards.length, 1);
+  assert.match(shirt.cards[0].links[0].url, /comme-des-garcons-shirt$/);
+  // 他ブランドのサブライン取り違え防止
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "margiela", season: "2018SS", line: "MM6 Maison Margiela" })).cards.length,
+    0,
+  );
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "yohji", season: "2018SS", line: "Y's" })).cards.length,
+    0,
+  );
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "rick", season: "2018SS", line: "DRKSHDW メンズ" })).cards.length,
+    0,
+  );
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "moncler", season: "2017SS", line: "MONCLER" })).cards.length,
+    0,
+  );
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "burberry", season: "2026AW", line: "BURBERRY BLUE LABEL（日本ライセンス・三陽商会）" })).cards.length,
+    0,
+  );
+  // メインライン本人は従来どおり
+  assert.strictEqual(
+    lookupShowLook(fakeResult({ brand: "margiela", season: "2018SS", line: "Women's Collection（レディース メイン）" })).cards.length,
+    1,
+  );
 });
