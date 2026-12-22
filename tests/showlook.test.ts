@@ -45,7 +45,7 @@ test("showlook lookup: registered season shows card", () => {
 });
 
 test("showlook lookup: unregistered / no season / other brand shows nothing", () => {
-  assert.strictEqual(lookupShowLook(fakeResult({ season: "2001SS" })).cards.length, 0);
+  assert.strictEqual(lookupShowLook(fakeResult({ season: "1985SS" })).cards.length, 0);
   assert.strictEqual(lookupShowLook(fakeResult({})).cards.length, 0);
   assert.strictEqual(
     lookupShowLook(fakeResult({ brand: "sacai", season: "1997SS" })).cards.length,
@@ -54,7 +54,7 @@ test("showlook lookup: unregistered / no season / other brand shows nothing", ()
 });
 
 test("showlook lookup: candidate seasons", () => {
-  const r = lookupShowLook(fakeResult({ seasonCandidates: ["1997SS", "2007SS"] }));
+  const r = lookupShowLook(fakeResult({ seasonCandidates: ["1997SS", "1985SS"] }));
   assert.strictEqual(r.cards.length, 1);
   assert.strictEqual(r.isCandidate, true);
 });
@@ -65,8 +65,6 @@ test("showlook 2026-12-21 expansion: 64 entries / 19 brands added", () => {
   );
   assert.strictEqual(added.length, 64);
   assert.strictEqual(new Set(added.map((e) => e.brandId)).size, 19);
-  assert.strictEqual(SHOW_LOOK_ENTRIES.length, 143);
-  assert.strictEqual(new Set(SHOW_LOOK_ENTRIES.map((e) => e.brandId)).size, 25);
   // humanmade / carharttwip は確認済みコレクションページなしのため未登録
   assert.ok(!added.some((e) => e.brandId === "humanmade" || e.brandId === "carharttwip"));
 });
@@ -87,4 +85,33 @@ test("showlook co-ed entries: category judgment recorded in description", () => 
   assert.ok(jil);
   assert.strictEqual(jil.category, "ready-to-wear");
   assert.match(jil.description ?? "", /男女合同/);
+});
+
+test("showlook 2026-12-22 expansion: 3253 Vogue entries / 64 brands added", () => {
+  const added = SHOW_LOOK_ENTRIES.filter((e) =>
+    e.links.every((l) => l.verifiedAt === "2026-12-22"),
+  );
+  assert.strictEqual(added.length, 3253);
+  assert.strictEqual(new Set(added.map((e) => e.brandId)).size, 64);
+  assert.strictEqual(SHOW_LOOK_ENTRIES.length, 3396);
+  assert.strictEqual(new Set(SHOW_LOOK_ENTRIES.map((e) => e.brandId)).size, 67);
+  assert.ok(
+    added.every((e) =>
+      e.links.every((l) => l.url.startsWith("https://www.vogue.com/fashion-shows/")),
+    ),
+  );
+});
+
+test("showlook lookup: 2026-12-22 added brands/seasons show card", () => {
+  const prada = lookupShowLook(fakeResult({ brand: "prada", season: "1995SS" }));
+  assert.strictEqual(prada.cards.length, 1);
+  assert.match(prada.cards[0].links[0].url, /spring-1995-ready-to-wear\/prada$/);
+  const burberry = lookupShowLook(fakeResult({ brand: "burberry", season: "2026AW" }));
+  assert.strictEqual(burberry.cards.length, 1);
+  assert.strictEqual(burberry.cards[0].lineLabel, "Burberry Prorsum");
+  const cdgMens = lookupShowLook(
+    fakeResult({ brand: "cdg", season: "2026AW", line: "HOMME PLUS" }),
+  );
+  assert.strictEqual(cdgMens.cards.length, 1);
+  assert.strictEqual(cdgMens.cards[0].category, "menswear");
 });
