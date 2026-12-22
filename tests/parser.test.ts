@@ -357,6 +357,9 @@ test('Bottega old tag, Jil candidate, APC plain season', () => {
   assert.strictEqual(j47.line, 'JIL SANDER+（J47）');
   assert.strictEqual(j47.season, '2023SS');
   assert.strictEqual(j47.confidence, 'medium');
+  const j47Image = P.analyze('jilsander', 'J47GC0002 J45048 01SP 23 55696/3 2023 01', 'J047 T-SHIRT LS 3 PACK');
+  assert.strictEqual(j47Image.season, '2023SS');
+  assert.strictEqual(j47Image.searchKeyword, 'JIL SANDER ジルサンダー J47GC0002 J45048');
   const j47CodeOnly = P.parseJilSander('J47GC0002 J45048', '');
   assert.strictEqual(j47CodeOnly.line, 'JIL SANDER+（J47）');
   assert.strictEqual(j47CodeOnly.season, null);

@@ -1588,6 +1588,13 @@ export function parseJilSander(codeRaw: string, extraRaw?: string, currentPrice?
   const input = (code + ' ' + extra).toUpperCase();
   const isJ47 = /\bJ0?47(?:[A-Z]{2}\d{4})?\b/.test(input);
   if (isJ47 || /JIL SANDER\s*\+/.test(input)) r.line = 'JIL SANDER+（J47）';
+  const styleCode = input.match(/\b(J47[A-Z]{2}\d{4}(?:\s+J[A-Z0-9]{5})?)\b/);
+  if (styleCode) {
+    // 画像OCRではシーズン・製造行まで品番欄に入るため、検索用コードは型番のみに絞る
+    r.code = styleCode[1];
+    r.normalizedCode = styleCode[1].replace(/\s+/g, '');
+    r.cacheKey = 'jilsander:' + r.normalizedCode;
+  }
 
   const sp = input.match(/\b01\s?SP\s?(\d{2})\b/);
   const spYear = sp ? 2000 + parseInt(sp[1], 10) : null;
