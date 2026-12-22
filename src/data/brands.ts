@@ -263,10 +263,10 @@ export const BRANDS: BrandMeta[] = [
     id: "jilsander",
     label: "Jil Sander",
     keyword: "JIL SANDER ジルサンダー",
-    codeHint: "ケアタグのプロダクトコード（例: 2019E）",
-    codePlaceholder: "例: 2019E",
+    codeHint: "ケアタグの品番＋シーズン表記（例: J47GC0002 J45048 01SP 23）",
+    codePlaceholder: "例: J47GC0002 J45048 01SP 23",
     extraLabel: "ライン表記（任意）",
-    extraHint: "例: +J / NAVY",
+    extraHint: "例: JIL SANDER+ / +J / NAVY",
     extraPlaceholder: "",
   },
   {

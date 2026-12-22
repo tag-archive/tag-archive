@@ -116,7 +116,14 @@ export async function POST(req: NextRequest) {
       matchBrandId(ocr.brand) ?? matchBrandId(brandHint);
     let analysis = null;
     if (brandId && ocr.productCode) {
-      const extra = [ocr.adCode, ocr.distributor].filter(Boolean).join(" ");
+      const extra = [
+        ocr.adCode,
+        ocr.distributor,
+        // Jil Sanderの01SP表記はotherText側に入ることがあるため解析へ渡す
+        ...(brandId === "jilsander" ? [ocr.otherText, ocr.companyText] : []),
+      ]
+        .filter(Boolean)
+        .join(" ");
       analysis = analyze(brandId, ocr.productCode, extra || undefined, price);
     }
     const body: AnalyzeImageResponse = {

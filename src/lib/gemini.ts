@@ -66,6 +66,7 @@ export async function ocrTagImage(
     "You are reading a designer clothing care label / tag photo for a vintage archive checker. " +
     `Brand hint: ${brandHint || "unknown"}. ` +
     "Extract only what is actually visible. Do not guess. " +
+    "For productCode, include the full adjacent alphanumeric code lines exactly as visible (style code plus season/manufacture code lines, space-separated); do not drop season code lines such as 01SP 23. Put any remaining visible code lines in otherText. " +
     "Reply with JSON only, keys: brand, productCode, adCode, distributor, materialText, companyText, otherText, confidenceNote. " +
     "Use null for anything not visible.";
   const text = await generateJson([
@@ -105,6 +106,7 @@ export async function analyzeImage(
     "",
     "Rules:",
     "- Extract only what is actually visible. Do not guess product codes.",
+    "- For tag.productCode, include the full adjacent alphanumeric code lines exactly as visible (style code plus season/manufacture code lines, space-separated); do not drop season code lines such as 01SP 23. Put any remaining visible code lines in tag.otherText.",
     "- For product photos, set brandName only when a logo, tag, or unmistakable signature detail is visible; otherwise null.",
     "- eraHint is a rough clue only (e.g. silhouette/tag style), never a definite year. Use null when unsure.",
     "- Never claim authenticity. This is estimation only.",

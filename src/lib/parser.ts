@@ -1575,28 +1575,48 @@ export function parseBottega(codeRaw: string, extraRaw?: string, currentPrice?: 
   return finishPrice(r, currentPrice);
 }
 
-/* Jil Sander: ケアのプロダクトコードが年+1/2（SS/AW）、2013年〜は年+I/E
- * とされるが単独ソースのため候補表示。+J / NAVYは別ラインとして警告。 */
+/* Jil Sander: 旧来の年+1/2・年+I/Eは単独ソースのため候補表示。
+ * 現行ケアタグ実例（J47GC0002 J45048 / 01SP 23 / 2023 01）では、
+ * J47始まりがJIL SANDER+、01SP+2桁年が春夏シーズンを示す表記として
+ * 読める。未確認の秋冬コード等は推測で読まない。 */
 export function parseJilSander(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
   let code = String(codeRaw || '').toUpperCase().replace(/\s+/g, ' ').trim();
   let extra = String(extraRaw || '');
-  if (!code && !extra) return emptyResult('jilsander', code, 'ケアタグのプロダクトコードを入力してください（例: 2019 1 / 2019E）');
+  if (!code && !extra) return emptyResult('jilsander', code, 'ケアタグ表記を入力してください（例: J47GC0002 J45048 01SP 23 / 2019E）');
   let r = baseResult('jilsander', code || extra, 'partial');
   r.line = 'Jil Sander';
-  let m = (code + ' ' + extra).toUpperCase().match(/\b(20\d{2})\s?([12IE])\b/);
-  if (m) {
-    let season = (m[2] === '1' || m[2] === 'E') ? 'SS' : 'AW';
-    r.season = m[1] + season + '（単独ソースのルールによる候補・要実物照合）';
-    r.confidence = 'low';
-    r.alerts.push({ level: 'warn', text: '年+1/2（SS/AW）、2013年以降は年+I（冬）/E（夏）という読み方は単独ソースに基づきます。実物タグ写真での検証が済むまで候補として扱ってください。' });
-  } else if (/^[A-Z0-9-]{6,}$/.test(code.replace(/\s/g, ''))) {
-    r.alerts.push({ level: 'warn', text: 'この品番にシーズンは含まれていません（型番のみでは年代は読めません）。ケアタグのプロダクトコード（年+1/2、例: 2019 1）を確認して入力してください。' });
+  const input = (code + ' ' + extra).toUpperCase();
+  const isJ47 = /\bJ0?47(?:[A-Z]{2}\d{4})?\b/.test(input);
+  if (isJ47 || /JIL SANDER\s*\+/.test(input)) r.line = 'JIL SANDER+（J47）';
+
+  const sp = input.match(/\b01\s?SP\s?(\d{2})\b/);
+  const spYear = sp ? 2000 + parseInt(sp[1], 10) : null;
+  if (sp && spYear !== null && spYear >= 2019 && spYear <= 2035) {
+    r.season = spYear + 'SS';
+    r.confidence = 'medium';
+    const manufacture = input.match(/\b(20\d{2})\s+(0[1-9]|1[0-2])\b/);
+    const corroboration = manufacture && parseInt(manufacture[1], 10) === spYear
+      ? '同じタグの' + manufacture[1] + ' ' + manufacture[2] + '製造表記とも整合します。'
+      : '';
+    r.alerts.push({ level: 'info', text: 'ケアタグの「01SP ' + sp[1] + '」を' + spYear + 'SSとして読んでいます。' + corroboration + '品番だけではシーズンは決まらないため、01SP表記がある場合のみ判定しています。' });
   } else {
-    r.alerts.push({ level: 'warn', text: '年+シーズン形式が読み取れませんでした。RN番号（RN 104642）の下のコードを確認してください。' });
+    let m = input.match(/\b(20\d{2})\s?([12IE])\b/);
+    if (m) {
+      let season = (m[2] === '1' || m[2] === 'E') ? 'SS' : 'AW';
+      r.season = m[1] + season + '（単独ソースのルールによる候補・要実物照合）';
+      r.confidence = 'low';
+      r.alerts.push({ level: 'warn', text: '年+1/2（SS/AW）、2013年以降は年+I（冬）/E（夏）という読み方は単独ソースに基づきます。実物タグ写真での検証が済むまで候補として扱ってください。' });
+    } else if (isJ47) {
+      r.alerts.push({ level: 'warn', text: 'J47始まりのためJIL SANDER+として読んでいます。シーズンは品番だけでは決まらないため、ケアタグの「01SP 23」のようなシーズン表記も入力してください。' });
+    } else if (/^[A-Z0-9-]{6,}$/.test(code.replace(/\s/g, ''))) {
+      r.alerts.push({ level: 'warn', text: 'この品番だけではシーズンは読めません。ケアタグのシーズン表記（例: 01SP 23）やプロダクトコード（例: 2019 1）を確認して入力してください。' });
+    } else {
+      r.alerts.push({ level: 'warn', text: 'シーズン表記が読み取れませんでした。ケアタグの品番行と、その下のシーズン表記（例: 01SP 23）を確認してください。' });
+    }
   }
   if (/\+J|プラスJ/.test(extra)) r.alerts.push({ level: 'warn', text: '+JはUniqloとのコラボ（2009〜2011年、2020AW・2021SS・2022AW復活）で、本体ラインとは価格帯が大きく異なります。' });
   if (/NAVY/i.test(extra)) r.alerts.push({ level: 'warn', text: 'JIL SANDER NAVYはディフュージョン（2011〜2019年）で、本体ラインとは価格帯が異なります。' });
-  r.checkpoints = ['CA番号は3476/34767の表記食い違いがあるため、真贋の硬い判定には使わないでください（RN 104642）', 'デザイナー期はコードの年から逆算（本人〜2000/2003-04/2012-13、Raf Simons 2005〜2012、Meier夫妻 2017〜2025）', '+J / NAVY / JIL SANDER+ を本体ラインとして出品していないか', 'ラベルはミニマルなロゴで一貫し、見た目だけでは年代判定できません'];
+  r.checkpoints = ['J47始まりの品番はJIL SANDER+の目印ですが、本体ラインとして出品されていないか確認してください', 'CA番号は3476/34767の表記食い違いがあるため、真贋の硬い判定には使わないでください（RN 104642）', 'デザイナー期はコードの年から逆算（本人〜2000/2003-04/2012-13、Raf Simons 2005〜2012、Meier夫妻 2017〜2025）', '+J / NAVY / JIL SANDER+ を本体ラインとして出品していないか', 'ラベルはミニマルなロゴで一貫し、見た目だけでは年代判定できません'];
   return finishPrice(r, currentPrice);
 }
 
