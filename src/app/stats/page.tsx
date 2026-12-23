@@ -1,9 +1,33 @@
+import { cookies } from "next/headers";
 import { getStats } from "@/lib/analytics";
+import { STATS_COOKIE, statsCookieValue, statsPassword } from "@/lib/statsAuth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "アクセス数 | TAG ARCHIVE", robots: { index: false } };
 
-export default async function StatsPage() {
+export default async function StatsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const pw = statsPassword();
+  const cookie = (await cookies()).get(STATS_COOKIE)?.value;
+  const authorized = Boolean(pw && cookie && cookie === (await statsCookieValue(pw)));
+  if (!authorized) {
+    const { error } = await searchParams;
+    return (
+      <main className="mx-auto max-w-[560px] px-4 pb-12 pt-5">
+        <h1 className="mb-6 text-xl font-bold tracking-wide">アクセス数</h1>
+        {!pw ? (
+          <p className="text-sm">パスワードが未設定です。CloudflareのRuntime secretsに STATS_PASSWORD を設定してください。</p>
+        ) : (
+          <form method="post" action="/api/stats-login">
+            {error ? <p className="mb-3 text-sm">パスワードが違います。</p> : null}
+            <label className="mb-2 block text-sm" htmlFor="password">パスワード</label>
+            <input id="password" name="password" type="password" autoComplete="current-password"
+              className="mb-4 w-full border border-neutral-300 px-3 py-2 text-sm" />
+            <button type="submit" className="border border-neutral-900 px-4 py-2 text-sm font-bold">開く</button>
+          </form>
+        )}
+      </main>
+    );
+  }
   const s = await getStats(14);
   return (
     <main className="mx-auto max-w-[560px] px-4 pb-12 pt-5">
