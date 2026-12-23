@@ -20,12 +20,19 @@ export async function hitCounter(key: string): Promise<void> {
 }
 
 export async function getCounter(key: string): Promise<number> {
-  try {
-    const r = await fetch(`${ABACUS}/get/${ANALYTICS_NAMESPACE}/${key}`, { cache: "no-store" });
-    if (!r.ok) return 0;
-    const j = (await r.json()) as { value?: number };
-    return typeof j.value === "number" ? j.value : 0;
-  } catch { return 0; }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(`${ABACUS}/get/${ANALYTICS_NAMESPACE}/${key}`, { cache: "no-store" });
+      if (r.status === 429) {
+        await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
+        continue;
+      }
+      if (!r.ok) return 0;
+      const j = (await r.json()) as { value?: number };
+      return typeof j.value === "number" ? j.value : 0;
+    } catch { return 0; }
+  }
+  return 0;
 }
 
 export async function getStats(days = 14) {
