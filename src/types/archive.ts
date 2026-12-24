@@ -100,7 +100,8 @@ export type BrandId =
   | "miharayasuhiro"
   | "y3"
   | "carharttwip"
-  | "nike";
+  | "nike"
+  | "postarchivefaction";
 
 export type Confidence = "high" | "medium" | "low";
 export type SupportLevel = "full" | "partial";

@@ -1412,3 +1412,19 @@ test('NIKE style code and production dates', () => {
   assert.strictEqual(bare.ok, true);
   assert.strictEqual(bare.season, null);
 });
+
+test('POST ARCHIVE FACTION collection numbers', () => {
+  assert.ok(P.analyze('postarchivefaction', '7.0 JACKET RIGHT').season?.includes('2024AW'));
+  assert.ok(P.analyze('postarchivefaction', '7.0 JACKET RIGHT').line?.includes('RIGHT'));
+  assert.ok(P.analyze('postarchivefaction', '7.0OJL WG').season?.includes('2024AW'));
+  assert.ok(P.analyze('postarchivefaction', '7.0OJL WG').line?.includes('LEFT'));
+  assert.ok(P.analyze('postarchivefaction', '60OJCB').season?.includes('2024SS'));
+  assert.ok(P.analyze('postarchivefaction', '60OJCB').line?.includes('CENTER'));
+  assert.ok(P.analyze('postarchivefaction', '5.1 OHC-B').season?.includes('2023AW'));
+  assert.ok(P.analyze('postarchivefaction', '4.0+ ODL-BL').season?.includes('2021AW'));
+  assert.ok(P.analyze('postarchivefaction', '1.0').season?.includes('2018AW'));
+  assert.ok(P.analyze('postarchivefaction', '8.0').season?.includes('2025SS'));
+  assert.ok(P.analyze('postarchivefaction', '26SS').season?.includes('2026SS'));
+  assert.strictEqual(P.analyze('postarchivefaction', '9.0 JACKET').ok, false);
+  assert.strictEqual(P.analyze('postarchivefaction', 'JACKET').ok, false);
+});

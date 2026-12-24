@@ -87,6 +87,7 @@ const EXTRA_ALIASES: Partial<Record<BrandId, string[]>> = {
   patagonia: ["patagonia", "パタゴニア"],
   levis: ["levi's", "リーバイス"],
   abathingape: ["a bathing ape", "bape", "ベイプ"],
+  postarchivefaction: ["post archive faction", "post archive fiction", "ポストアーカイブファクション", "paf"],
 };
 
 /**

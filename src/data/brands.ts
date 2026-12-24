@@ -1039,6 +1039,16 @@ export const BRANDS: BrandMeta[] = [
     extraHint: "例: 05/12/21-07/08/21（シューズ）/ SP20（アパレル）",
     extraPlaceholder: "",
   },
+  {
+    id: "postarchivefaction",
+    label: "POST ARCHIVE FACTION (PAF)",
+    keyword: "POST ARCHIVE FACTION PAF ポストアーカイブファクション",
+    codeHint: "コレクション番号＋モデル名/品番を入力（例: 7.0 JACKET RIGHT / 7.0OJL WG）。番号がシーズンに対応",
+    codePlaceholder: "例: 7.0 JACKET RIGHT",
+    extraLabel: "補助情報（任意）",
+    extraHint: "LEFT / CENTER / RIGHT、Onコラボ等が分かれば",
+    extraPlaceholder: "例: RIGHT",
+  },
 ];
 
 export const BRAND_KEYWORDS: Record<BrandId, string> = Object.fromEntries(
@@ -1260,6 +1270,7 @@ export const BRAND_PRICE_DEFAULTS: Partial<Record<BrandId, PriceRange>> = {
   y3: { min: 8000, max: 45000 },
   carharttwip: { min: 5000, max: 30000 },
   nike: { min: 5000, max: 30000 },
+  postarchivefaction: { min: 10000, max: 50000 },
 };
 
 export const YOHJI_LINES: Record<string, string> = {

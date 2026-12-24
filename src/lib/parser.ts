@@ -4137,6 +4137,93 @@ type BrandParser = (
       ['タグのサイズ表記（US/UK/EUR/CM）が互いに換算一致し、箱ラベルと一致するか確認してください', 'RN 56323 / CA 05553は登録番号で、年代の根拠にはなりません', 'コードが実在しても真贋の証明にはなりません（偽物も実コードを転載します）']);
   }
 
+
+/* POST ARCHIVE FACTION (PAF): コレクションはシーズン名ではなく
+ * ソフトウェアのバージョンのような番号（1.0〜8.0+）で表される。
+ * 番号→シーズン対応は公開コレクション情報で確認できた範囲のみ。
+ * 1.0=2018AW / 2.0=2019AW / 3.0=2020SS / 3.1=2020AW / 4.0=2021SS /
+ * 4.0+=2021AW / 5.0=2022AW / 5.0+=2023SS / 5.1=2023AW / 6.0=2024SS /
+ * 7.0=2024AW / 8.0=2025SS / 8.0+=2025AW。その後は26SS形式へ移行。
+ * ラインは LEFT（実験的）/ CENTER（中間）/ RIGHT（保守的）の3系統。
+ * 品番例: 7.0OJL WG（7.0 Jacket Left）、60OJCB（6.0 Jacket Center Black）、
+ * 5.1 OHC-B（5.1 Hoodie Center）。Onコラボ「Current Form」の番号は別体系。 */
+const PAF_COLLECTIONS: Record<string, string> = {
+  "1.0": "2018AW", "2.0": "2019AW", "3.0": "2020SS", "3.1": "2020AW",
+  "4.0": "2021SS", "4.0+": "2021AW", "5.0": "2022AW", "5.0+": "2023SS",
+  "5.1": "2023AW", "6.0": "2024SS", "7.0": "2024AW", "8.0": "2025SS",
+  "8.0+": "2025AW",
+};
+const PAF_LINES: Record<string, string> = {
+  LEFT: "LEFT（実験的・ラディカル）",
+  CENTER: "CENTER（中間）",
+  RIGHT: "RIGHT（保守的・デイリー）",
+  L: "LEFT（実験的・ラディカル）",
+  C: "CENTER（中間）",
+  R: "RIGHT（保守的・デイリー）",
+};
+
+export function parsePostArchiveFaction(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult {
+  const raw = String(codeRaw || "").toUpperCase().trim();
+  const extra = String(extraRaw || "").toUpperCase();
+  const code = raw.replace(/POST\s*ARCHIVE\s*(FACTION|FICTION)|\bPAF\b/g, " ").replace(/\s+/g, " ").trim();
+  if (!code) return emptyResult("postarchivefaction", raw, "コレクション番号を入力してください（例: 7.0 JACKET RIGHT / 7.0OJL WG）");
+  const r = baseResult("postarchivefaction", raw, "full");
+  r.checkpoints = [
+    "織りネーム・下げ札のコレクション番号（7.0等）とモデル名の末尾（LEFT/CENTER/RIGHT）が一致するか確認してください",
+    "Onコラボは「Current Form」の番号体系で、メインラインの1.0〜8.0+とは対応が異なります。コラボ表記の有無を確認してください",
+    "韓国製・ベトナム製の両方が流通しており、原産国だけでは年代や真贋は決まりません",
+    "番号が実在しても真贋の証明にはなりません（出品文の転載があり得ます）",
+  ];
+  // 26SS / 26FW 形式（番号制の後）
+  const seasonForm = code.match(/\b(2[4-9])(SS|FW|AW)\b/);
+  // 7.0 / 4.0+ 形式、または品番先頭の 70 / 60 / 51 形式
+  const dotted = code.match(/^([1-8])\.([01])(\+)?(?=[\sA-Z]|$)/);
+  const compact = !dotted ? code.match(/^([1-8])([01])(\+)?(?=[A-Z])/) : null;
+  const m = dotted || compact;
+  if (m) {
+    const key = `${m[1]}.${m[2]}${m[3] || ""}`;
+    const season = PAF_COLLECTIONS[key];
+    if (!season) {
+      r.ok = false;
+      r.error = `コレクション「${key}」は未登録です（確認済みは1.0〜8.0+。例: 7.0 JACKET RIGHT）`;
+      return r;
+    }
+    r.season = season;
+    r.seasonCandidates = [season];
+    r.confidence = "high";
+    r.alerts.push({ level: "info", text: `PAFはシーズン名ではなくバージョン番号でコレクションを表します。「${key}」は${season}コレクションに対応します（番号自体は年ではありません）。` });
+    if (key.endsWith("+") || key === "3.1" || key === "5.1") {
+      r.alerts.push({ level: "warn", text: "「+」や「.1」のコレクションは過去コレクションの再解釈・発展型を含むため、シルエットが旧作に似ていても年代はこの番号側で読んでください。" });
+    }
+  } else if (seasonForm) {
+    const season = `20${seasonForm[1]}${seasonForm[2] === "SS" ? "SS" : "AW"}`;
+    r.season = season;
+    r.seasonCandidates = [season];
+    r.confidence = "medium";
+    r.alerts.push({ level: "info", text: "8.0+以降は番号制からシーズン表記（26SS等）へ移行しています。表記そのままのシーズンとして読んでいます。" });
+  } else {
+    r.ok = false;
+    r.error = "コレクション番号が読み取れませんでした（例: 7.0 JACKET RIGHT / 7.0OJL WG / 26SS）";
+    return r;
+  }
+  const hay = `${code} ${extra}`;
+  const lineWord = hay.match(/\b(LEFT|CENTER|RIGHT)\b/);
+  if (lineWord) {
+    r.line = PAF_LINES[lineWord[1]];
+  } else {
+    // 品番形式: 7.0OJL / 60OJCB / 5.1 OHC-B の3文字目がライン文字
+    const codeLine = code.replace(/\s/g, "").match(/^(?:[1-8]\.[01]\+?|[1-8][01]\+?)[A-Z]{2}([LCR])(?:[- ]?[A-Z]{1,2})?$/);
+    if (codeLine) r.line = PAF_LINES[codeLine[1]];
+  }
+  const itemWord = hay.match(/\b(JACKET|HOODIE|DOWN|COAT|SHIRT|PANTS|TROUSERS|TEE|T-SHIRT|SWEATER|CARDIGAN|BLAZER|VEST|CAP|BAG)\b/);
+  if (itemWord) r.item = itemWord[1];
+  if (/CURRENT\s*FORM|\bON\b|オン/.test(hay)) {
+    r.alerts.push({ level: "warn", text: "Onコラボ「Current Form」の番号はメインラインのコレクション番号とは別体系です。上のシーズンはメインラインとして読んだ場合の目安で、コラボ品はモデル名で横断検索してください。" });
+    r.confidence = "low";
+  }
+  return finishPrice(r, currentPrice);
+}
+
 export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
   yohji: parseYohji,
   undercover: parseUndercover,
@@ -4238,6 +4325,7 @@ export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
   y3: parseY3,
   carharttwip: parseCarharttWip,
   nike: parseNike,
+  postarchivefaction: parsePostArchiveFaction,
 };
 
 /* ---------------- 横断検索リンク ----------------
@@ -4355,6 +4443,7 @@ export const BRAND_NAMES: Record<BrandId, string> = {
   y3: "Y-3",
   carharttwip: "Carhartt WIP",
   nike: "NIKE",
+  postarchivefaction: "POST ARCHIVE FACTION",
 };
 
 export function buildSearchLinks(keyword: string, brandName: string): SearchLink[] {
