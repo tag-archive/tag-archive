@@ -860,7 +860,7 @@ export function parseDries(
     return finishPrice(r, currentPrice);
   }
   const yy = parseInt(m[2], 10);
-  const year = yy <= 26 ? 2000 + yy : 1900 + yy;
+  const year = 2000 + yy; // Ref 15-29 = 2015-2029 (271=2027SS; 1927 misread fixed 2026-12-25)
   r.line = "Dries Van Noten";
   r.season = `${year}${m[3] === "1" ? "SS" : "AW"}`;
   if (m[1]) r.alerts.push({ level: "info", text: `英字接頭辞「${m[1]}」（バッグ・小物系等）は解釈せず、直後の3桁を季節コードとして読んでいます。` });
@@ -1061,7 +1061,7 @@ const STREET_CATEGORIES: Record<string, string> = {
   JKM: 'ジャケット', SHM: 'シャツ／トップス系', PTM: 'パンツ', KNM: 'ニット',
   TSM: 'Tシャツ', STM: '半袖Tシャツ', CSM: 'スウェット／カットソー系', ACM: 'アクセサリー', AC: 'アクセサリー',
   LT: 'ロングスリーブTシャツ', SS: 'ショートスリーブ',
-    CG: 'バッグ／小物系（推定）', ST: 'ショートスリーブTシャツ'
+    CG: 'バッグ／小物系（推定）', ST: 'ショートスリーブTシャツ', HT: '帽子／キャップ系（推定）'
 };
 /* WTAPS / NEIGHBORHOOD: 先頭2桁=年、3桁目=シーズン(1=SS/2=AW)。
  * WTAPSは買取店ガイド明記、NEIGHBORHOODは同一形式の出品例照合（推論）。
@@ -1094,7 +1094,7 @@ function parseStreetYY(brand: BrandId, label: string, suffix: string, codeRaw: s
   r.line = label;
   r.item = STREET_CATEGORIES[m[3]] || ('カテゴリコード「' + m[3] + '」（未特定）');
   r.season = year + (m[2] === '1' ? 'SS' : 'AW');
-  r.confidence = (year >= 2009 && year <= 2026) ? 'high' : 'low';
+  r.confidence = (year >= 2009 && year <= 2027) ? 'high' : 'low';
   if (collab) {
     if (r.confidence === 'high') r.confidence = 'medium';
     if (brand === 'wtaps') {
@@ -1104,15 +1104,16 @@ function parseStreetYY(brand: BrandId, label: string, suffix: string, codeRaw: s
     }
     r.alerts.push({ level: 'warn', text: 'コラボ品の可能性（中間コードが通常形式と異なる、または相手ブランド側の品番形式）として判定しています。先頭／中間の年+シーズンのみを根拠に確度を下げています。' });
   }
-  if (r.confidence === 'low') r.alerts.push({ level: 'warn', text: '確認できた適用範囲は2009〜2026年です。' + year + '年は範囲外のため読み違いの可能性があります。' });
+  if (r.confidence === 'low') r.alerts.push({ level: 'warn', text: '確認できた適用範囲は2009〜2027年です。' + year + '年は範囲外のため読み違いの可能性があります。' });
   if (brand === 'neighborhood') r.alerts.push({ level: 'info', text: 'NEIGHBORHOODは明文化された読み方ガイドがなく、WTAPSと同一形式の出品例照合による判定です。復刻モデルは復刻年の品番になります。' });
-  const middle = code.match(/^\d{2}[12]([A-Z]{2})(?:DT|NH)-/);
+  const middle = code.match(/^\d{2}[12]([A-Z]{2})(?:DT|NH|DS)-/);
   if (middle && middle[1] !== 'TQ' && middle[1] !== 'SZ') r.alerts.push({ level: 'info', text: '中間2文字「' + middle[1] + '」は素材系コード（未解読）とみられ、GW/WV/CW/AT等の実例でも先頭3桁の年+シーズンの読み方は同じです。通常形式として判定しています。' });
   r.checkpoints = ['中間2文字は素材系コードと推測されますが未検証のため判定に使っていません', 'コラボ品は相手側品番・コラボタグの有無で相場が大きく変わります', 'シーズン明記の出品と比較する際は品番優先で照合してください'];
   return finishPrice(r, currentPrice);
 }
 export function parseWtaps(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult { return parseStreetYY('wtaps', 'WTAPS', 'DT', codeRaw, extraRaw, currentPrice); }
 export function parseNeighborhood(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult { return parseStreetYY('neighborhood', 'NEIGHBORHOOD', 'NH', codeRaw, extraRaw, currentPrice); }
+export function parseDescendant(codeRaw: string, extraRaw?: string, currentPrice?: number | null): ParseResult { return parseStreetYY('descendant', 'DESCENDANT', 'DS', codeRaw, extraRaw, currentPrice); }
 
 /* kolor: 先頭2桁=年、3文字目 S=SS/W=AW、4-5文字目=ライン（CM/CL/BM）。
  * 公式ストア含む多数例で一致（推論だが例外なし）。初期形式は未確認。 */
@@ -4326,6 +4327,7 @@ export const BRAND_PARSERS: Partial<Record<BrandId, BrandParser>> = {
   carharttwip: parseCarharttWip,
   nike: parseNike,
   postarchivefaction: parsePostArchiveFaction,
+  descendant: parseDescendant,
 };
 
 /* ---------------- 横断検索リンク ----------------
@@ -4444,6 +4446,7 @@ export const BRAND_NAMES: Record<BrandId, string> = {
   carharttwip: "Carhartt WIP",
   nike: "NIKE",
   postarchivefaction: "POST ARCHIVE FACTION",
+  descendant: "DESCENDANT",
 };
 
 export function buildSearchLinks(keyword: string, brandName: string): SearchLink[] {
@@ -4461,10 +4464,13 @@ export function buildSearchLinks(keyword: string, brandName: string): SearchLink
 
 export function analyze(
   brand: BrandId,
-  code: string,
-  extra?: string,
+  codeRaw: string,
+  extraRaw?: string,
   currentPrice?: number | null,
 ): ParseResult {
+  // Full-width IME/OCR input (ＰＧ－Ｊ００１) must parse like half-width.
+  const code = String(codeRaw ?? "").normalize("NFKC");
+  const extra = extraRaw === undefined ? undefined : String(extraRaw).normalize("NFKC");
   let result: ParseResult;
   if (brand === "margiela") result = parseMargiela(code, extra, currentPrice);
   else if (BRAND_PARSERS[brand]) result = BRAND_PARSERS[brand]!(code, extra, currentPrice);
@@ -4477,6 +4483,17 @@ export function analyze(
     }
   }
   if (result.ok) {
+    // Future-year guard: seasons beyond next year are almost always a
+    // misread (Rick Z=2046, Supreme FW99=2099). Downgrade, never present high.
+    const years = [result.season ?? "", ...(result.seasonCandidates ?? [])]
+      .flatMap((t) => [...t.matchAll(/(20\d\d)/g)].map((m) => parseInt(m[1], 10)));
+    const maxYear = years.length ? Math.max(...years) : 0;
+    const limit = new Date().getFullYear() + 1;
+    if (maxYear > limit) {
+      result.confidence = "low";
+      result.alerts = result.alerts || [];
+      result.alerts.push({ level: "warn", text: `判定シーズン（${maxYear}年）が現在より先のため、品番の読み違いの可能性があります。タグ実物の表記を確認してください。` });
+    }
     const brandName = BRAND_KEYWORDS[brand] || BRAND_KEYWORDS.cdg;
     // 検索キーワードはブランド名＋品番のみ。シーズン表記（例: 2018AW）は
     // 出品タイトルに書かれることが稀で、入れるとヒットが減るため含めない

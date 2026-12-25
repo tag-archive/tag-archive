@@ -70,7 +70,7 @@ const EXTRA_ALIASES: Partial<Record<BrandId, string[]>> = {
   sacai: ["sacai", "サカイ"],
   wtaps: ["wtaps", "ダブルタップス"],
   neighborhood: ["neighborhood", "ネイバーフッド"],
-  kolor: ["kolor", "カラー"],
+  kolor: ["kolor"], // カラー alone = generic word "color", must not match
   visvim: ["visvim", "ビズビム"],
   stoneisland: ["stone island", "ストーンアイランド"],
   louisvuitton: ["louis vuitton", "ルイヴィトン"],
@@ -87,6 +87,7 @@ const EXTRA_ALIASES: Partial<Record<BrandId, string[]>> = {
   patagonia: ["patagonia", "パタゴニア"],
   levis: ["levi's", "リーバイス"],
   abathingape: ["a bathing ape", "bape", "ベイプ"],
+  amiparis: ["ami", "ami paris", "アミパリス"],
   postarchivefaction: ["post archive faction", "post archive fiction", "ポストアーカイブファクション", "paf"],
 };
 
@@ -98,20 +99,35 @@ export function matchBrandId(brandName: string | null | undefined): BrandId | nu
   if (!brandName) return null;
   const target = squash(brandName);
   if (!target) return null;
+  // Distinct brands that merely contain a supported name: never fold in.
+  if (target.includes("headporter")) return null;
+  if (target === "adidas") return null; // adidas本体は未対応。Y-3に流さない
+  if (target === "dior") return null; // ウィメンズDiorをDior Hommeに流さない
+  if (target === "カラー") return null; // 一般名詞「色」。kolorに流さない
+  const all: { id: BrandId; c: string }[] = [];
   for (const meta of BRANDS) {
     const candidates = [
-      meta.keyword,
       meta.label.replace(/（.*?）/g, ""),
+      ...meta.keyword.split(/\s+/).filter((t) => squash(t).length >= 3),
       ...(EXTRA_ALIASES[meta.id] ?? []),
     ];
     for (const cand of candidates) {
       const c = squash(cand);
-      if (c && (target === c || target.includes(c) || c.includes(target))) {
-        return meta.id;
-      }
+      if (c) all.push({ id: meta.id, c });
     }
   }
-  return null;
+  // 1) exact match wins (AMI -> amiparis, not nanamica containing "ami")
+  for (const { id, c } of all) if (target === c) return id;
+  // 2) longest candidate contained in target; short candidates never
+  //    substring-match (1-char input must not hit CDG, Dior != Dior Homme)
+  let best: { id: BrandId; len: number } | null = null;
+  for (const { id, c } of all) {
+    const minLen = /[^\x00-\x7f]/.test(c) ? 3 : 4;
+    if (c.length >= minLen && target.includes(c) && (!best || c.length > best.len)) {
+      best = { id, len: c.length };
+    }
+  }
+  return best?.id ?? null;
 }
 
 /**

@@ -8,6 +8,7 @@ import ImageResultCard from "@/components/ImageResultCard";
 import ImageSearchPanel from "@/components/ImageSearchPanel";
 import ResultCard from "@/components/ResultCard";
 import SearchForm from "@/components/SearchForm";
+import { trackEvent } from "@/components/Analytics";
 import type { AnalyzeImageResponse, AnalyzeResponse } from "@/types/archive";
 
 export default function Home() {
@@ -25,12 +26,14 @@ export default function Home() {
   }
 
   function handleResult(r: AnalyzeResponse) {
+    trackEvent("analyze-code");
     setImageResult(null);
     setResult(r);
     scrollToResult();
   }
 
   function handleImageResult(r: AnalyzeImageResponse) {
+    trackEvent("analyze-image");
     setResult(null);
     setImageResult(r);
     scrollToResult();
@@ -44,7 +47,7 @@ export default function Home() {
       <div ref={topRef} className="mb-10 mt-4">
         <div className="flex items-baseline justify-between border-b border-ink pb-3">
           <span className="micro-label">Archive Index</span>
-          <span className="micro-label font-mono-num">No. 001 — 103 Brands</span>
+          <span className="micro-label font-mono-num">No. 001 — 104 Brands</span>
         </div>
         <h1 className="font-display mb-3 mt-8 text-[34px] font-medium leading-[1.35] tracking-[0.08em]">
           TAG ARCHIVE

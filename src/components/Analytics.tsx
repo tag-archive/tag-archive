@@ -2,19 +2,22 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+import { campaignKey, channelFrom, type FunnelEvent } from "@/lib/analytics";
+
 function channel(): string {
-  const ref = document.referrer;
-  if (!ref) return "direct";
+  return channelFrom(location.search, document.referrer, location.hostname);
+}
+
+/** Fire-and-forget aggregate funnel event. Never blocks the UI. */
+export function trackEvent(event: FunnelEvent) {
   try {
-    const h = new URL(ref).hostname;
-    if (h.includes("x.com") || h.includes("twitter")) return "x";
-    if (h.includes("youtube")) return "youtube";
-    if (h.includes("instagram")) return "instagram";
-    if (h.includes("tiktok")) return "tiktok";
-    if (h.includes("google") || h.includes("bing") || h.includes("yahoo")) return "search";
-    if (h === location.hostname) return "direct";
-    return "other";
-  } catch { return "other"; }
+    fetch("/api/track", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch { /* ignore */ }
 }
 
 export default function Analytics() {
@@ -30,7 +33,7 @@ export default function Analytics() {
     fetch("/api/track", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ path: pathname, channel: channel() }),
+      body: JSON.stringify({ path: pathname, channel: channel(), campaign: campaignKey(location.search) }),
       keepalive: true,
     }).catch(() => {});
   }, [pathname]);

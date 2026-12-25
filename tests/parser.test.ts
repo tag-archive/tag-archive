@@ -484,7 +484,8 @@ test('Boundary values for round-2 brands', () => {
   assert.strictEqual(badWeek.season, null);
   assert.ok(P.parseSaintLaurent('MAL657228 1321', '').season === null); // 13月
   assert.strictEqual(P.parseWtaps('262TQDT-JKM01', '').season, '2026AW');
-  assert.strictEqual(P.parseWtaps('272TQDT-JKM01', '').confidence, 'low'); // 範囲外
+  assert.strictEqual(P.parseWtaps('272TQDT-JKM01', '').season, '2027AW'); // 27AWまで通常範囲（2026-12-25ロールオーバー）
+  assert.strictEqual(P.parseWtaps('282TQDT-JKM01', '').confidence, 'low'); // 範囲外
 });
 
 
@@ -1427,4 +1428,30 @@ test('POST ARCHIVE FACTION collection numbers', () => {
   assert.ok(P.analyze('postarchivefaction', '26SS').season?.includes('2026SS'));
   assert.strictEqual(P.analyze('postarchivefaction', '9.0 JACKET').ok, false);
   assert.strictEqual(P.analyze('postarchivefaction', 'JACKET').ok, false);
+});
+
+test("overnight 2026-12-25: every brand placeholder example parses ok (104 brands)", () => {
+  const { BRANDS } = require("../src/data/brands") as typeof import("../src/data/brands");
+  assert.strictEqual(BRANDS.length, 104);
+  for (const b of BRANDS) {
+    const ex = b.codePlaceholder.replace(/^例:\s*/, "").trim();
+    assert.ok(ex, `${b.id} has no placeholder example`);
+    assert.strictEqual(P.analyze(b.id, ex, "", null).ok, true, `${b.id} example ${ex} should parse`);
+  }
+});
+
+test("overnight 2026-12-25: Dries 271 is 2027SS not 1927, full-width parses, future downgraded", () => {
+  assert.strictEqual(P.analyze("dries", "271-010224-4020", "", null).season, "2027SS");
+  assert.strictEqual(P.analyze("cdg", "ＰＧ－Ｊ００１", "ＡＤ２０２０", null).season, "2021SS");
+  const rick = P.analyze("rick", "RU02Z2395", "", null);
+  assert.strictEqual(rick.confidence, "low");
+  assert.ok(rick.alerts.some((a) => a.text.includes("現在より先")));
+  const cdg = P.analyze("cdg", "PG-J001", "AD2020", null);
+  assert.ok(!cdg.alerts.some((a) => a.level === "alert"));
+});
+
+test("overnight 2026-12-25: DESCENDANT street-YY codes", () => {
+  assert.strictEqual(P.analyze("descendant", "261ATDS-STM02S", "", null).season, "2026SS");
+  assert.strictEqual(P.analyze("descendant", "262MADS-JKM01", "", null).season, "2026AW");
+  assert.strictEqual(P.analyze("descendant", "252EMDS-HT02", "", null).season, "2025AW");
 });

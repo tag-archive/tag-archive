@@ -1,3 +1,6 @@
+"use client";
+
+import { trackEvent } from "@/components/Analytics";
 import type { SearchLink } from "@/types/archive";
 
 export default function ExternalLinksPanel({ links }: { links: SearchLink[] }) {
@@ -9,6 +12,7 @@ export default function ExternalLinksPanel({ links }: { links: SearchLink[] }) {
           href={l.url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackEvent("external-link")}
           className="block border-b hairline py-3.5 text-sm tracking-[0.06em] text-ink no-underline after:float-right after:text-sub after:content-['↗']"
         >
           {l.label}{" "}

@@ -1,6 +1,7 @@
 "use client";
 
 import { buildXShareUrl, type SharePayload } from "@/lib/share";
+import { trackEvent } from "@/components/Analytics";
 
 export default function ShareButton({ payload }: { payload: SharePayload }) {
   return (
@@ -13,6 +14,7 @@ export default function ShareButton({ payload }: { payload: SharePayload }) {
         href={buildXShareUrl(payload)}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent("share")}
         className="inline-block bg-ink px-5 py-2.5 text-sm font-bold tracking-[0.08em] text-white"
       >
         Xでシェア

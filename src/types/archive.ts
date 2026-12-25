@@ -101,7 +101,8 @@ export type BrandId =
   | "y3"
   | "carharttwip"
   | "nike"
-  | "postarchivefaction";
+  | "postarchivefaction"
+  | "descendant";
 
 export type Confidence = "high" | "medium" | "low";
 export type SupportLevel = "full" | "partial";

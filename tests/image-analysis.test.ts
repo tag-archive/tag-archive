@@ -89,3 +89,13 @@ test("normalizeTagOcr: 空文字はnull化", () => {
   assert.equal(o.productCode, null);
   assert.equal(o.adCode, null);
 });
+
+test("matchBrandId overnight: no substring false positives", () => {
+  assert.equal(matchBrandId("AMI"), "amiparis");
+  assert.equal(matchBrandId("adidas"), null);
+  assert.equal(matchBrandId("Dior"), null);
+  assert.equal(matchBrandId("A"), null);
+  assert.equal(matchBrandId("HEAD PORTER"), null);
+  assert.equal(matchBrandId("カラー"), null);
+  assert.equal(matchBrandId("MM6 Maison Margiela"), "margiela");
+});

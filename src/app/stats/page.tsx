@@ -47,6 +47,14 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           </li>
         ))}
       </ul>
+      <h2 className="mb-2 text-[15px] font-bold">今日のファネル（解析→シェア／外部リンク）</h2>
+      <ul className="mb-6 text-sm">
+        {Object.entries(s.todayEvents).map(([e, n]) => (
+          <li key={e} className="flex justify-between border-b border-neutral-200 py-1">
+            <span>{e}</span><span>{n}</span>
+          </li>
+        ))}
+      </ul>
       <h2 className="mb-2 text-[15px] font-bold">日別（直近14日）</h2>
       <ul className="text-sm">
         {s.daily.map((d) => (

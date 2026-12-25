@@ -27,7 +27,7 @@ export const BRANDS: BrandMeta[] = [
     codePlaceholder: "例: PG-J001",
     extraLabel: "AD表記（任意）",
     extraHint: "入れるとシーズンを1つに絞り込めます",
-    extraPlaceholder: "例: AD2018",
+    extraPlaceholder: "例: AD2020",
   },
   {
     id: "margiela",
@@ -1049,6 +1049,16 @@ export const BRANDS: BrandMeta[] = [
     extraHint: "LEFT / CENTER / RIGHT、Onコラボ等が分かれば",
     extraPlaceholder: "例: RIGHT",
   },
+  {
+    id: "descendant",
+    label: "DESCENDANT",
+    keyword: "DESCENDANT ディセンダント",
+    codeHint: "品番をそのまま入力（例: 261ATDS-STM02S）。先頭2桁=年、3桁目 1=SS / 2=AW",
+    codePlaceholder: "例: 261ATDS-STM02S",
+    extraLabel: "補助情報（任意）",
+    extraHint: "コラボ相手が分かれば",
+    extraPlaceholder: "",
+  },
 ];
 
 export const BRAND_KEYWORDS: Record<BrandId, string> = Object.fromEntries(
@@ -1271,6 +1281,7 @@ export const BRAND_PRICE_DEFAULTS: Partial<Record<BrandId, PriceRange>> = {
   carharttwip: { min: 5000, max: 30000 },
   nike: { min: 5000, max: 30000 },
   postarchivefaction: { min: 10000, max: 50000 },
+  descendant: { min: 8000, max: 40000 },
 };
 
 export const YOHJI_LINES: Record<string, string> = {
