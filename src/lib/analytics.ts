@@ -46,9 +46,15 @@ export function jstDate(d = new Date()): string {
 }
 
 export async function hitCounter(key: string): Promise<void> {
-  try {
-    await fetch(`${ABACUS}/hit/${ANALYTICS_NAMESPACE}/${key}`, { cache: "no-store" });
-  } catch { /* counting must never break the page */ }
+  // One retry on 429: parallel hits (pv/channel/path/...) can be rate-limited
+  // by the free counter API, which silently skewed channel vs pv totals.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(`${ABACUS}/hit/${ANALYTICS_NAMESPACE}/${key}`, { cache: "no-store" });
+      if (r.status !== 429) return;
+      await new Promise((res) => setTimeout(res, 800 * (attempt + 1)));
+    } catch { return; /* counting must never break the page */ }
+  }
 }
 
 export async function getCounter(key: string): Promise<number> {
@@ -75,15 +81,16 @@ export async function getStats(days = 14) {
   const [total, ...rest] = await Promise.all([
     getCounter("pv-total"),
     ...dates.map((d) => getCounter(`pv-${d}`)),
+    ...dates.map((d) => getCounter(`uv-${d}`)),
     ...CHANNELS.map((c) => getCounter(`ch-${dates[0]}-${c}`)),
     ...EVENTS.map((e) => getCounter(`ev-${dates[0]}-${e}`)),
   ]);
-  const daily = dates.map((date, i) => ({ date, pageviews: rest[i] }));
+  const daily = dates.map((date, i) => ({ date, pageviews: rest[i], uniques: rest[days + i] }));
   const todayChannels = Object.fromEntries(
-    CHANNELS.map((c, i) => [c, rest[days + i]])
+    CHANNELS.map((c, i) => [c, rest[days * 2 + i]])
   );
   const todayEvents = Object.fromEntries(
-    EVENTS.map((e, i) => [e, rest[days + CHANNELS.length + i]])
+    EVENTS.map((e, i) => [e, rest[days * 2 + CHANNELS.length + i]])
   );
   return { total, today: daily[0], daily, todayChannels, todayEvents, timezone: "Asia/Tokyo" };
 }

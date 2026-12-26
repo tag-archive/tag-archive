@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-import { campaignKey, channelFrom, type FunnelEvent } from "@/lib/analytics";
+import { campaignKey, channelFrom, jstDate, type FunnelEvent } from "@/lib/analytics";
 
 function channel(): string {
   return channelFrom(location.search, document.referrer, location.hostname);
@@ -26,14 +26,24 @@ export default function Analytics() {
   useEffect(() => {
     if (!pathname || pathname.startsWith("/stats")) return;
     const key = `pv:${pathname}`;
+    let unique = false;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     } catch { /* ignore */ }
+    try {
+      // Daily-unique estimate: first visit of the JST day from this browser.
+      // Only a boolean is sent; no identifier leaves the browser.
+      const uvKey = `uv:${jstDate()}`;
+      if (!localStorage.getItem(uvKey)) {
+        localStorage.setItem(uvKey, "1");
+        unique = true;
+      }
+    } catch { /* storage unavailable: undercount rather than guess */ }
     fetch("/api/track", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ path: pathname, channel: channel(), campaign: campaignKey(location.search) }),
+      body: JSON.stringify({ path: pathname, channel: channel(), campaign: campaignKey(location.search), unique }),
       keepalive: true,
     }).catch(() => {});
   }, [pathname]);

@@ -33,12 +33,14 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     <main className="mx-auto max-w-[560px] px-4 pb-12 pt-5">
       <h1 className="mb-1 text-xl font-bold tracking-wide">アクセス数</h1>
       <p className="mb-6 mt-0 text-[13px] text-sub">
-        ページビュー（同一セッション内の再読み込みは除く・日本時間）
+        ページビュー（同一セッション内の再読み込みは除く・日本時間）。ユーザー数は同一ブラウザを1日1回と数える推定値です。
       </p>
       <p className="mb-1 text-sm">累計</p>
       <p className="mb-6 text-4xl font-bold">{s.total.toLocaleString()}</p>
-      <p className="mb-1 text-sm">今日（{s.today.date}）</p>
+      <p className="mb-1 text-sm">今日（{s.today.date}）ページビュー</p>
       <p className="mb-6 text-4xl font-bold">{s.today.pageviews.toLocaleString()}</p>
+      <p className="mb-1 text-sm">今日のユーザー（推定）</p>
+      <p className="mb-6 text-4xl font-bold">{s.today.uniques.toLocaleString()}</p>
       <h2 className="mb-2 text-[15px] font-bold">今日の流入元</h2>
       <ul className="mb-6 text-sm">
         {Object.entries(s.todayChannels).map(([c, n]) => (
@@ -59,7 +61,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       <ul className="text-sm">
         {s.daily.map((d) => (
           <li key={d.date} className="flex justify-between border-b border-neutral-200 py-1">
-            <span>{d.date}</span><span>{d.pageviews}</span>
+            <span>{d.date}</span><span>{d.pageviews} PV / {d.uniques} ユーザー</span>
           </li>
         ))}
       </ul>
